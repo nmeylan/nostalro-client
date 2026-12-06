@@ -142,9 +142,6 @@ impl App {
         if self.game.pending_casts.pending_skill_target.is_some() {
             return;
         }
-        if self.windows.chat_window.is_active() {
-            return;
-        }
         if self.windows.npc_dialog.dialog.is_open() || self.windows.npc_shop.shop.is_open() {
             return;
         }
@@ -205,5 +202,42 @@ impl App {
                     && coords.is_valid_cell(cell_x as i32, cell_y as i32);
                 on_map.then(|| gat.get_height(cell_x, cell_y))
             });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::config::Config;
+
+    /// The original client's chat line always has keyboard focus, so holding the
+    /// mouse button keeps walking even with half-typed text. Reaching the end of
+    /// `process_continuous_walk` re-arms the walk cooldown to 0.5.
+    #[test]
+    fn hold_to_walk_proceeds_while_the_chat_input_is_active() {
+        let mut app = App::new(Config::default());
+        app.game.session.app_state = AppState::InGame;
+        app.input.left_mouse_down = true;
+        app.input.walk_packet_cooldown = 0.0;
+        app.windows.chat_window.start_whisper("someone".to_string());
+        assert!(app.windows.chat_window.is_active());
+
+        app.process_continuous_walk(0.016);
+
+        assert_eq!(app.input.walk_packet_cooldown, 0.5);
+    }
+
+    /// Control: the harness really observes the gates, so the test above is not vacuous.
+    #[test]
+    fn hold_to_walk_still_stops_while_a_ui_widget_is_dragged() {
+        let mut app = App::new(Config::default());
+        app.game.session.app_state = AppState::InGame;
+        app.input.left_mouse_down = true;
+        app.input.ui_dragging = true;
+        app.input.walk_packet_cooldown = 0.0;
+
+        app.process_continuous_walk(0.016);
+
+        assert_eq!(app.input.walk_packet_cooldown, 0.0);
     }
 }
