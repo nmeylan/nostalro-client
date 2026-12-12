@@ -2044,6 +2044,9 @@ fn create_single(name: &str) -> State {
     }
 }
 
+/// # Safety
+///
+/// `name_ptr` must point to `name_len` readable bytes.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_create(name_ptr: *const u8, name_len: usize) -> *mut () {
     let name =
@@ -2413,6 +2416,11 @@ fn grf_init_single(
 }
 
 /// Called once after GRF textures are loaded, and again after each reload.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `item_resource_table` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_grf_init(
     state_ptr: *mut (),
@@ -3465,6 +3473,10 @@ fn add_button<F>(
     }
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `ui_ptr` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_build(state_ptr: *mut (), ui_ptr: *mut UiFrame) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -3476,6 +3488,10 @@ pub unsafe extern "C" fn hot_build(state_ptr: *mut (), ui_ptr: *mut UiFrame) {
     let _ = ui.draw_drag_icon();
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// The pointer must not be used after this call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_destroy(state_ptr: *mut ()) {
     if !state_ptr.is_null() {

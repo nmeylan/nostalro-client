@@ -209,6 +209,10 @@ pub extern "C" fn hot_create() -> *mut () {
     Box::into_raw(Box::new(state)) as *mut ()
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// The pointer must not be used after this call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_destroy(state_ptr: *mut ()) {
     if !state_ptr.is_null() {
@@ -216,6 +220,9 @@ pub unsafe extern "C" fn hot_destroy(state_ptr: *mut ()) {
     }
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_update(state_ptr: *mut (), dt: f32) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -238,12 +245,18 @@ pub unsafe extern "C" fn hot_update(state_ptr: *mut (), dt: f32) {
     }
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_on_action(state_ptr: *mut (), action_code: u32) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
     state.handle_action(action_code);
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_on_mouse_drag(state_ptr: *mut (), dx: f32, dy: f32, button: u8) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -251,6 +264,10 @@ pub unsafe extern "C" fn hot_on_mouse_drag(state_ptr: *mut (), dx: f32, dy: f32,
 }
 
 /// Click-to-move: set a new camera target goal. The tween runs in hot_update.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_set_target(state_ptr: *mut (), x: f32, y: f32, z: f32) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -259,6 +276,10 @@ pub unsafe extern "C" fn hot_set_target(state_ptr: *mut (), x: f32, y: f32, z: f
 }
 
 /// Jump the camera target immediately, cancelling any tween.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_set_target_immediate(state_ptr: *mut (), x: f32, y: f32, z: f32) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -268,12 +289,19 @@ pub unsafe extern "C" fn hot_set_target_immediate(state_ptr: *mut (), x: f32, y:
 }
 
 /// Cancel any in-progress camera tween.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_cancel_tween(state_ptr: *mut ()) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
     state.animating = false;
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_on_mouse_wheel(state_ptr: *mut (), dy: f32) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -284,6 +312,9 @@ pub unsafe extern "C" fn hot_on_mouse_wheel(state_ptr: *mut (), dy: f32) {
     }
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_set_viewport(state_ptr: *mut (), w: f32, h: f32) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -291,6 +322,10 @@ pub unsafe extern "C" fn hot_set_viewport(state_ptr: *mut (), w: f32, h: f32) {
     state.viewport_h = h;
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `name_ptr` and `light` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 #[allow(clippy::too_many_arguments)]
 pub unsafe extern "C" fn hot_set_map_info(
@@ -339,6 +374,9 @@ pub unsafe extern "C" fn hot_set_map_info(
     ];
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_set_hover_cell(state_ptr: *mut (), cx: i32, cy: i32, valid: u8) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -346,6 +384,11 @@ pub unsafe extern "C" fn hot_set_hover_cell(state_ptr: *mut (), cx: i32, cy: i32
 }
 
 /// Get the current hovered cell from dylib (set by host each frame).
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` and `valid_out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_get_hover_cell(
     state_ptr: *mut (),
@@ -362,6 +405,10 @@ pub unsafe extern "C" fn hot_get_hover_cell(
     }
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_get_camera(state_ptr: *mut (), out: *mut CameraView) {
     let state = unsafe { &*(state_ptr as *const State) };
@@ -374,6 +421,10 @@ pub unsafe extern "C" fn hot_get_camera(state_ptr: *mut (), out: *mut CameraView
     unsafe { *out = v };
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `camera` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_set_camera(state_ptr: *mut (), camera: *const CameraView) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -387,6 +438,10 @@ pub unsafe extern "C" fn hot_set_camera(state_ptr: *mut (), camera: *const Camer
     state.distance = v.distance;
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_get_flags(state_ptr: *mut (), out: *mut ViewerFlags) {
     let state = unsafe { &*(state_ptr as *const State) };
@@ -399,6 +454,10 @@ pub unsafe extern "C" fn hot_get_flags(state_ptr: *mut (), out: *mut ViewerFlags
     unsafe { *out = f };
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_get_overrides(state_ptr: *mut (), out: *mut SceneOverrides) {
     let _state = unsafe { &*(state_ptr as *const State) };
@@ -406,6 +465,10 @@ pub unsafe extern "C" fn hot_get_overrides(state_ptr: *mut (), out: *mut SceneOv
     unsafe { *out = SceneOverrides::default() };
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `atlas` and `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_build_overlay(
     state_ptr: *mut (),

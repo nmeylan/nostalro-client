@@ -371,6 +371,10 @@ pub extern "C" fn hot_create() -> *mut () {
     Box::into_raw(Box::new(state)) as *mut ()
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// The pointer must not be used after this call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_destroy(state_ptr: *mut ()) {
     if !state_ptr.is_null() {
@@ -378,12 +382,18 @@ pub unsafe extern "C" fn hot_destroy(state_ptr: *mut ()) {
     }
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_update(state_ptr: *mut (), _dt: f32) {
     let _state = unsafe { &mut *(state_ptr as *mut State) };
     // No time-driven state in the cdylib yet - host owns the holder + clock.
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_on_action(state_ptr: *mut (), action_code: u32) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -419,6 +429,10 @@ pub unsafe extern "C" fn hot_on_action(state_ptr: *mut (), action_code: u32) {
 }
 
 /// Mouse wheel: positive `dy` = scroll up = zoom in (closer to target).
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_on_mouse_wheel(state_ptr: *mut (), dy: f32) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -432,12 +446,20 @@ pub unsafe extern "C" fn hot_on_mouse_wheel(state_ptr: *mut (), dy: f32) {
 /// Right-drag orbit: `dx` and `dy` in pixels since the last cursor sample.
 /// `button` is reserved for future left-vs-right disambiguation (the host
 /// already filters); the dylib treats every drag as an orbit.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_on_mouse_drag(state_ptr: *mut (), dx: f32, dy: f32, _button: u8) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
     state.orbit(dx, dy);
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_get_camera(state_ptr: *mut (), out: *mut CameraView) {
     let state = unsafe { &*(state_ptr as *const State) };
@@ -451,6 +473,10 @@ pub unsafe extern "C" fn hot_get_camera(state_ptr: *mut (), out: *mut CameraView
     unsafe { *out = v };
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_get_flags(state_ptr: *mut (), out: *mut ViewerFlags) {
     let state = unsafe { &*(state_ptr as *const State) };
@@ -469,6 +495,11 @@ pub unsafe extern "C" fn hot_get_flags(state_ptr: *mut (), out: *mut ViewerFlags
 }
 
 /// Returns and clears any pending spawn request. Host calls once per frame.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_take_pending_spawn(state_ptr: *mut (), out: *mut PendingSpawn) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -486,6 +517,10 @@ pub unsafe extern "C" fn hot_take_pending_spawn(state_ptr: *mut (), out: *mut Pe
 
 /// Pops the pending single-frame step request. Returns 1 if a step was
 /// queued (host should advance one 1/60s tick), 0 otherwise.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_take_step_request(state_ptr: *mut ()) -> u8 {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -500,6 +535,11 @@ pub unsafe extern "C" fn hot_take_step_request(state_ptr: *mut ()) -> u8 {
 /// Writes the currently filtered effect IDs (sorted as the dylib stores them)
 /// into the host-provided Vec. Used by the host browser overlay to build its
 /// item list without duplicating filter logic.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_get_filtered_ids(state_ptr: *mut (), out: *mut Vec<u16>) {
     let state = unsafe { &*(state_ptr as *const State) };
@@ -510,6 +550,10 @@ pub unsafe extern "C" fn hot_get_filtered_ids(state_ptr: *mut (), out: *mut Vec<
 
 /// Host-initiated selection: jump the picker to the given effect id within the
 /// current filter and queue a spawn. No-op if the id isn't in the filter.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_set_selected_effect_id(state_ptr: *mut (), effect_id: u16) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
@@ -526,6 +570,11 @@ pub unsafe extern "C" fn hot_set_selected_effect_id(state_ptr: *mut (), effect_i
 /// across an unload/load cycle. Host treats the struct as opaque: it copies
 /// the bytes out, destroys the old dylib, loads the new one, then hands the
 /// bytes to `hot_restore_state`.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_snapshot_state(state_ptr: *mut (), out: *mut PersistentState) {
     let state = unsafe { &*(state_ptr as *const State) };
@@ -555,6 +604,11 @@ pub unsafe extern "C" fn hot_snapshot_state(state_ptr: *mut (), out: *mut Persis
 /// untouched in that case). Re-queues a spawn for the restored effect so the
 /// next frame's `poll_pending_spawn` repopulates the holder after the host
 /// cleared it for the unload.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `snap` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_restore_state(state_ptr: *mut (), snap: *const PersistentState) -> u8 {
     if snap.is_null() {
@@ -601,12 +655,19 @@ pub unsafe extern "C" fn hot_restore_state(state_ptr: *mut (), snap: *const Pers
     1
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_set_last_status(state_ptr: *mut (), status: u8) {
     let state = unsafe { &mut *(state_ptr as *mut State) };
     state.last_status = status;
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `atlas` and `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_build_overlay(
     state_ptr: *mut (),
@@ -852,6 +913,11 @@ fn build_legend(atlas: &FontAtlas, screen_h: f32) -> Vec<UiDrawCall> {
 // registry handles (via `hot_drop_all_effects`) before unloading.
 
 /// Construct a custom effect by id. Returns 0 if the id has no factory arm.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `from_ptr` and `to_ptr` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_spawn_custom_effect(
     state_ptr: *mut (),
@@ -902,6 +968,10 @@ pub unsafe extern "C" fn hot_spawn_custom_effect(
 /// Advance a registered effect by `dt`. Returns 1 if the effect signalled
 /// `EffectStatus::Dead` (the host then calls `hot_drop_effect`), 0 if the
 /// effect is still running or the handle is unknown.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_update_custom_effect(
     state_ptr: *mut (),
@@ -939,6 +1009,10 @@ pub struct EffectRenderCtxFfi {
     pub elapsed: f32,
 }
 
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `ctx_ffi` and `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_collect_custom_draws(
     state_ptr: *mut (),
@@ -985,6 +1059,11 @@ pub struct CameraShakeFfi {
 
 /// Drain a one-shot camera-shake request from a registered effect. Returns 1
 /// and fills `out` when the effect fired a shake this frame, 0 otherwise.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
+/// `out` must be valid, aligned and non-null.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_take_camera_shake(
     state_ptr: *mut (),
@@ -1011,6 +1090,10 @@ pub unsafe extern "C" fn hot_take_camera_shake(
 }
 
 /// Drop a single effect by handle.
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_drop_custom_effect(state_ptr: *mut (), handle: u64) {
     let state = unsafe { &*(state_ptr as *const State) };
@@ -1020,6 +1103,10 @@ pub unsafe extern "C" fn hot_drop_custom_effect(state_ptr: *mut (), handle: u64)
 /// Drop every registered effect. Called by the host immediately before
 /// unloading the dylib, so no in-flight effects survive into the new dylib
 /// (their vtables would otherwise dangle).
+///
+/// # Safety
+///
+/// `state_ptr` must be a live pointer returned by `hot_create` and not yet passed to `hot_destroy`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn hot_drop_all_custom_effects(state_ptr: *mut ()) {
     let state = unsafe { &*(state_ptr as *const State) };
