@@ -17,6 +17,7 @@ const BAND_RADIUS_STEP: f32 = 0.05;
 const HEIGHT_FACTOR: f32 = 1.3;
 const SEGMENTS: usize = 32;
 
+#[allow(clippy::eq_op)]
 const BAND_COLORS: [[f32; 3]; 7] = [
     [255.0 / 255.0, 0.0, 0.0],
     [255.0 / 255.0, 126.0 / 255.0, 0.0],

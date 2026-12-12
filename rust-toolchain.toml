@@ -1,4 +1,4 @@
 [toolchain]
 channel = "1.100.1"
 # components for development
-components = ["rust-src", "rust-analyzer"]
+components = ["rust-src", "rust-analyzer", "clippy"]

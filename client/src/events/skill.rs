@@ -733,6 +733,7 @@ impl App {
         // WE_FEMALE ("I Look up to You") restores partner SP: a light-blue rising
         // recovery number.
         if skill == SkillEnum::WeFemale && level > 0 {
+            #[allow(clippy::eq_op)]
             self.game
                 .combat
                 .damage_numbers

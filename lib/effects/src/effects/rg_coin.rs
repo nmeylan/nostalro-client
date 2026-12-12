@@ -140,6 +140,7 @@ pub const RG_COIN3: RgCoinParams = RgCoinParams {
     alpha_max_255: 250.0,
 };
 
+#[allow(clippy::eq_op)]
 pub const INTIMIDATE: RgCoinParams = RgCoinParams {
     groups: &[CoinGroup {
         texture: WHITE01,

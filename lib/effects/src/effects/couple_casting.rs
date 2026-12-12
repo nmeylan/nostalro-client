@@ -8,6 +8,7 @@ pub const TEXTURE: &str = "ring_red.tga";
 pub const TEXTURES: &[&str] = &[TEXTURE];
 pub const TOTAL_DURATION_MS: u32 = SAINT_TOTAL_DURATION_MS;
 
+#[allow(clippy::eq_op)]
 const CONFIG: SaintCastingConfig = SaintCastingConfig {
     texture: TEXTURE,
     pass_textures: None,

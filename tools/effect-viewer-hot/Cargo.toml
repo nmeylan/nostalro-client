@@ -13,3 +13,6 @@ ragnarok-renderer = { workspace = true }
 ragnarok-game = { workspace = true }
 ragnarok-ui = { workspace = true }
 models = { workspace = true }
+
+[lints]
+workspace = true

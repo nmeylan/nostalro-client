@@ -13,3 +13,6 @@ serde = { workspace = true }
 [features]
 puffin = ["dep:puffin", "dep:puffin_http"]
 profiling = ["puffin"]
+
+[lints]
+workspace = true

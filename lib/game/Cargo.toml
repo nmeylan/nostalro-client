@@ -15,3 +15,6 @@ models = { workspace = true }
 movement = { workspace = true }
 tracing = { workspace = true }
 serde = { workspace = true }
+
+[lints]
+workspace = true

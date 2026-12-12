@@ -22,6 +22,7 @@ const BLADE_FADE_IN_FRAMES: f32 = 20.0;
 const BLADE_FADE_OUT_START: f32 = 500.0;
 const BLADE_FADE_OUT_FRAMES: f32 = 40.0;
 
+#[allow(clippy::eq_op)]
 const BLADE_COLOR_A: [f32; 3] = [105.0 / 255.0, 105.0 / 255.0, 255.0 / 255.0];
 const BLADE_COLOR_B: [f32; 3] = [55.0 / 255.0, 55.0 / 255.0, 225.0 / 255.0];
 

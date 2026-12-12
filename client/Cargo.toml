@@ -29,3 +29,6 @@ ragnarok-ui = { workspace = true, features = ["test-support"] }
 
 [features]
 profiling = ["ragnarok-profiling/profiling", "ragnarok-profiling/puffin"]
+
+[lints]
+workspace = true

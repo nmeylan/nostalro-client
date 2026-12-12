@@ -10,3 +10,6 @@ crate-type = ["cdylib"]
 [dependencies]
 ragnarok-game = { workspace = true }
 ragnarok-formats = { workspace = true }
+
+[lints]
+workspace = true

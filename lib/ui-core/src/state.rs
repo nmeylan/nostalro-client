@@ -66,6 +66,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(clippy::approx_constant)]
     fn different_types_on_same_id_are_independent() {
         let mut cache = StateCache::new();
         let id = WidgetId(1);

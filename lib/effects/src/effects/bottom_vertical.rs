@@ -42,6 +42,7 @@ pub const UGLYDANCE: BottomVerticalParams = BottomVerticalParams {
     layout: StripLayout::RadialConverge,
 };
 
+#[allow(clippy::eq_op)]
 pub const ASSASSINCROSS: BottomVerticalParams = BottomVerticalParams {
     texture: "ring_red.tga",
     base_alpha: 50.0 / 255.0,
@@ -51,6 +52,7 @@ pub const ASSASSINCROSS: BottomVerticalParams = BottomVerticalParams {
     layout: StripLayout::CrossedQuartet,
 };
 
+#[allow(clippy::eq_op)]
 pub const DONTFORGETME: BottomVerticalParams = BottomVerticalParams {
     texture: "magic_green.tga",
     base_alpha: 50.0 / 255.0,
@@ -60,6 +62,7 @@ pub const DONTFORGETME: BottomVerticalParams = BottomVerticalParams {
     layout: StripLayout::CrossedQuartet,
 };
 
+#[allow(clippy::eq_op)]
 pub const SERVICEFORYOU: BottomVerticalParams = BottomVerticalParams {
     texture: "safeline.bmp",
     base_alpha: 100.0 / 255.0,

@@ -62,6 +62,7 @@ pub struct BottomMagnusEffect {
 
 impl BottomMagnusEffect {
     pub fn new(world_pos: [f32; 3], params: BottomMagnusParams) -> Self {
+        #[allow(clippy::approx_constant)]
         let key = (world_pos[0].to_bits() ^ world_pos[2].to_bits()) as f32 * 1.6180339;
         Self {
             world_pos,

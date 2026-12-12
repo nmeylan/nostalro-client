@@ -12,3 +12,6 @@ ragnarok-formats = { workspace = true }
 ragnarok-renderer = { workspace = true }
 ragnarok-ui = { workspace = true }
 glam = { workspace = true }
+
+[lints]
+workspace = true

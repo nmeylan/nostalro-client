@@ -17,3 +17,6 @@ arboard = { version = "3", features = ["wayland-data-control"] }
 wayland-client = { workspace = true }
 xkbcommon-dl = { workspace = true }
 x11rb = { workspace = true }
+
+[lints]
+workspace = true

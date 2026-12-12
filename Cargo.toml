@@ -25,6 +25,10 @@ resolver = "2"
 edition = "2024"
 rust-version = "1.100.1"
 
+[workspace.lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+
 [workspace.dependencies]
 # Needed by server's models crate (workspace = true)
 
