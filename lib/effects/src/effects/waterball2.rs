@@ -132,7 +132,7 @@ impl Effect for WaterBall2Effect {
     fn collect_draws(&self, out: &mut EffectDrawList, _ctx: &EffectRenderCtx) {
         let motion = (self.head_frame / ANIM_SPEED) as usize;
         let fn_seg = NUM_SEGMENT as f32;
-        for i in 0..self.rendered_count() {
+        for (i, &position) in self.segments.iter().enumerate().take(self.rendered_count()) {
             let fi = i as f32;
             let alpha = 1.0 - fi / fn_seg;
             if alpha <= 0.0 {
@@ -141,7 +141,7 @@ impl Effect for WaterBall2Effect {
             let size = RENDER_SIZE * (1.0 - fi / (2.0 * fn_seg));
             out.push(EffectPrimitiveDraw::SpriteParticle {
                 sprite_path: SPRITE,
-                position: self.segments[i],
+                position,
                 action_index: 0,
                 motion_index: motion,
                 size_scale: size,

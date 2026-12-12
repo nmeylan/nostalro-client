@@ -90,13 +90,13 @@ impl Effect for MappillarEffect {
 
     fn collect_draws(&self, out: &mut EffectDrawList, _ctx: &EffectRenderCtx) {
         let [r, g, b] = self.params.color_rgb;
-        for slot in 0..4 {
+        for (slot, &rot_start_deg) in SLOT_ROT_START_DEG.iter().enumerate() {
             let height = self.slot_height(slot);
             if height <= 0.0 {
                 continue;
             }
 
-            let rot_deg = SLOT_ROT_START_DEG[slot] + self.age_frames;
+            let rot_deg = rot_start_deg + self.age_frames;
             let rot_rad = rot_deg * PI / 180.0;
             let distance = self.params.distance_base + slot as f32 * 0.5;
 

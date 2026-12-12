@@ -1077,9 +1077,10 @@ mod cursor_from_hover_tests {
 
     #[test]
     fn cursor_follows_hover_priority_chain() {
-        let mut hover = HoverState::default();
-
-        hover.cell_cursor = CursorType::NoWalk;
+        let mut hover = HoverState {
+            cell_cursor: CursorType::NoWalk,
+            ..Default::default()
+        };
         assert_eq!(
             cursor_type_from_hover(&hover, in_game(), no_pending()),
             CursorType::NoWalk
@@ -1140,10 +1141,12 @@ mod cursor_from_hover_tests {
 
     #[test]
     fn item_drag_keeps_default_cursor_over_world_targets() {
-        let mut hover = HoverState::default();
-        hover.cell_cursor = CursorType::NoWalk;
-        hover.hovered_entity_cursor = Some(CursorType::Attack);
-        hover.hovered_floor_item_id = Some(1);
+        let hover = HoverState {
+            cell_cursor: CursorType::NoWalk,
+            hovered_entity_cursor: Some(CursorType::Attack),
+            hovered_floor_item_id: Some(1),
+            ..Default::default()
+        };
 
         let dragging = CursorInput {
             item_drag_active: true,

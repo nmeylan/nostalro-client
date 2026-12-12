@@ -225,7 +225,7 @@ impl CharSelectWindow {
     /// Occupied slots on the current page, in screen space, for the sprite pass.
     pub fn visible_slot_views(&self) -> Vec<CharSlotView> {
         let mut out = Vec::new();
-        for col in 0..SLOTS_PER_PAGE {
+        for (col, &slot_left) in SLOT_LEFTS.iter().enumerate() {
             let slot = self.page * SLOTS_PER_PAGE + col;
             if let Some(idx) = self
                 .characters
@@ -235,7 +235,7 @@ impl CharSelectWindow {
                 out.push(CharSlotView {
                     char_index: idx,
                     anchor: [
-                        self.win_origin.0 + SLOT_LEFTS[col] + SPRITE_ANCHOR_X,
+                        self.win_origin.0 + slot_left + SPRITE_ANCHOR_X,
                         self.win_origin.1 + SLOT_TOP + SPRITE_ANCHOR_Y,
                     ],
                     selected: col == self.selected_col,
@@ -338,8 +338,8 @@ impl CharSelectWindow {
         grf: bool,
         events: &mut Vec<GameEvent>,
     ) {
-        for col in 0..SLOTS_PER_PAGE {
-            let slot_rect = Rect::new(ox + SLOT_LEFTS[col], oy + SLOT_TOP, SLOT_W, SLOT_H);
+        for (col, &slot_left) in SLOT_LEFTS.iter().enumerate() {
+            let slot_rect = Rect::new(ox + slot_left, oy + SLOT_TOP, SLOT_W, SLOT_H);
 
             if !grf {
                 push_border(ui, slot_rect, SLOT_BORDER_COLOR);
@@ -369,7 +369,7 @@ impl CharSelectWindow {
                 if grf {
                     push_quad(
                         ui,
-                        ox + SLOT_LEFTS[col] + BOX_DX,
+                        ox + slot_left + BOX_DX,
                         oy + BOX_TOP,
                         BOX_W,
                         BOX_H,

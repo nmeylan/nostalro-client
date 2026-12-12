@@ -189,9 +189,9 @@ pub struct Bash3dEffect {
 impl Bash3dEffect {
     pub fn new(world_pos: [f32; 3], params: BashParams) -> Self {
         let mut emitters = [RadialEmitter::empty(); MAX_SUB_INSTANCES];
-        for f1 in 0..params.sub_instances {
+        for (f1, emitter) in emitters.iter_mut().enumerate().take(params.sub_instances) {
             let mut slots = [RadialEmitterSlot::dormant(); RADIAL_EMITTER_SLOTS];
-            for ec in 0..RADIAL_EMITTER_SLOTS {
+            for (ec, slot) in slots.iter_mut().enumerate() {
                 let rise = (ec as f32) * RISE_ANGLE_STEP_PER_SLOT_DEG
                     + (f1 as f32) * params.rise_angle_step_per_f1_deg;
                 let mut s = RadialEmitterSlot::spawn(DISTANCE_INITIAL, rise, 0.0);
@@ -201,9 +201,9 @@ impl Bash3dEffect {
                 } else {
                     fan_rot_start_deg(f1, ec, params.sub_instances)
                 };
-                slots[ec] = s;
+                *slot = s;
             }
-            emitters[f1] = RadialEmitter::from_slots(slots);
+            *emitter = RadialEmitter::from_slots(slots);
         }
         Self {
             world_pos,

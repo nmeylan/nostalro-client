@@ -163,11 +163,13 @@ impl Scene {
         let asset = Gr2ModelAsset::from_gr2(&assets.file, 0, device, queue, texture_cache)?;
         let renderer = Gr2ModelDraw::new(device, &pipeline, std::rc::Rc::new(asset));
 
-        let mut light = LightUniform::default();
         // Down-from-behind-the-camera in RO coords (negative Y is up); the
         // shader lights faces whose normal points toward the light.
-        light.light_dir = [0.3, -0.8, -0.5, 0.0];
-        light.ambient_color = [0.55, 0.55, 0.55, 1.0];
+        let light = LightUniform {
+            light_dir: [0.3, -0.8, -0.5, 0.0],
+            ambient_color: [0.55, 0.55, 0.55, 1.0],
+            ..Default::default()
+        };
         global_uniforms.update_light(queue, &light);
         global_uniforms.update_point_lights(device, queue, &[]);
 

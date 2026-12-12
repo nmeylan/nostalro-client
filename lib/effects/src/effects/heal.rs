@@ -161,10 +161,10 @@ impl RingSlot {
             (pf * 3.0 + self.ec as f32 * 90.0).rem_euclid(360.0)
         };
         let sin_pr = sin_deg(pr_spatial);
-        for i in 0..DIVISION {
+        for (i, height) in self.heights.iter_mut().enumerate() {
             let sin_limit = 90.0 + (i as f32 - 10.0) * 9.0;
             let h = cur_max + cur_max * sin_deg(sin_limit) * 0.3 * sin_pr;
-            self.heights[i] = h.max(0.0);
+            *height = h.max(0.0);
         }
 
         if pr >= 180.0 {

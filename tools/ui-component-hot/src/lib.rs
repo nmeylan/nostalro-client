@@ -3773,8 +3773,8 @@ mod tests {
             let (ax, ay, aw, ah) = rect(sizes[i].0);
             assert!(ax >= 0.0 && ay >= 0.0);
             assert!(ax + aw <= screen_w && ay + ah <= screen_h);
-            for j in (i + 1)..sizes.len() {
-                let (bx, by, bw, bh) = rect(sizes[j].0);
+            for (j, size) in sizes.iter().enumerate().skip(i + 1) {
+                let (bx, by, bw, bh) = rect(size.0);
                 let disjoint = ax + aw <= bx || bx + bw <= ax || ay + ah <= by || by + bh <= ay;
                 assert!(disjoint, "windows {i} and {j} overlap");
             }

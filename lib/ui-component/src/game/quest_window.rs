@@ -178,7 +178,7 @@ impl QuestWindow {
             fill(ui, x, y, TAB_STRIP_W, TAB_STRIP_H, TAB_BAR_BG);
         }
         let tab_h = TAB_STRIP_H / TAB_COUNT as f32;
-        for i in 0..TAB_COUNT {
+        for (i, &label) in TAB_LABELS.iter().enumerate() {
             let ty = y + i as f32 * tab_h;
             let rect = Rect::new(x, ty, TAB_STRIP_W, tab_h);
             let selected = self.tab as usize == i;
@@ -191,7 +191,7 @@ impl QuestWindow {
                     tab_h - 2.0,
                     if selected { WHITE } else { TAB_INACTIVE },
                 );
-                ui.text(x + 2.0, ty + tab_h / 2.0 + 4.0, TAB_LABELS[i], TEXT);
+                ui.text(x + 2.0, ty + tab_h / 2.0 + 4.0, label, TEXT);
             }
             let resp = ui.interact(WidgetId(TAB_BASE_ID + i as u32), rect);
             if resp.hovered() {

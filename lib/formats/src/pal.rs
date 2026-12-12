@@ -10,9 +10,9 @@ impl PalFile {
             return Err(FormatError::UnexpectedEof);
         }
         let mut colors = [[0u8; 4]; 256];
-        for i in 0..256 {
+        for (i, color) in colors.iter_mut().enumerate() {
             let offset = i * 4;
-            colors[i] = [
+            *color = [
                 data[offset],
                 data[offset + 1],
                 data[offset + 2],

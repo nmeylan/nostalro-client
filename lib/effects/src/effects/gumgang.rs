@@ -226,12 +226,12 @@ impl GumGangEffect {
     pub fn new(world_pos: [f32; 3], params: GumGangParams) -> Self {
         let mut streaks = Vec::with_capacity(params.emitters as usize * RINGS_PER_EMITTER);
         for ec in 0..params.emitters as usize {
-            for ring in 0..RINGS_PER_EMITTER {
+            for (ring, &ring_init) in params.ring_init.iter().enumerate() {
                 let idx = ec * RINGS_PER_EMITTER + ring;
                 let seed = (idx as u32)
                     .wrapping_mul(2_654_435_761)
                     .wrapping_add(0x9E37_79B9);
-                streaks.push(Streak::new(seed, params.ring_init[ring]));
+                streaks.push(Streak::new(seed, ring_init));
             }
         }
         Self {

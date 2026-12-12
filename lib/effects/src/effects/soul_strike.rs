@@ -241,14 +241,14 @@ impl Effect for SoulStrikeEffect {
             let fn_seg = NUM_SEGMENT as f32;
             for bolt in &self.bolts {
                 let motion = (bolt.frame_count / ANIM_SPEED) as usize;
-                for i in 0..NUM_SEGMENT {
+                for (i, &position) in bolt.segments.iter().enumerate() {
                     let fi = i as f32;
                     let alpha = 1.0 - fi / fn_seg;
                     let size = SIZE * (1.0 - fi / (2.0 * fn_seg));
 
                     out.push(EffectPrimitiveDraw::SpriteParticle {
                         sprite_path: self.sprite,
-                        position: bolt.segments[i],
+                        position,
                         action_index: 0,
                         motion_index: motion,
                         size_scale: size,

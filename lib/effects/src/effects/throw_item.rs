@@ -14,6 +14,7 @@
 //!   * F1 0/1/10/11 — default arc (peak 30, step `dist/25`, slow spin)
 //!   * F1 2 (stone) — low arc (peak 10, fixed step 2, slow spin)
 //!   * F1 3 (coin)  — flat hop (peak 1, fixed step 3, fast spin)
+//!
 //! `Throwitem4` (Acid Demonstration) throws a single molotov, launched at
 //! frame 5.
 //!

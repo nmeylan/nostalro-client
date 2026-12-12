@@ -406,8 +406,10 @@ mod tests {
 
     #[test]
     fn feed_cycle_updates_hunger_and_intimacy() {
-        let mut pet = PetState::default();
-        pet.hunger = 20;
+        let mut pet = PetState {
+            hunger: 20,
+            ..Default::default()
+        };
         pet.apply_state_changed(PET_STATE_HUNGER, 1, 80);
         pet.apply_state_changed(PET_STATE_INTIMACY, 1, 910);
         assert_eq!(pet.hunger, 80);

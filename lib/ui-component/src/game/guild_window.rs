@@ -1380,14 +1380,16 @@ mod tests {
     fn right_click_alliance_row_requests_delete() {
         let mut win = GuildWindow::new();
         win.open();
-        let mut guild = Guild::default();
-        guild.gdid = 1;
-        guild.master_name = "Me".to_string();
-        guild.relations = vec![GuildRelation {
-            gdid: 42,
-            name: "Allies".to_string(),
-            relation: 0,
-        }];
+        let guild = Guild {
+            gdid: 1,
+            master_name: "Me".to_string(),
+            relations: vec![GuildRelation {
+                gdid: 42,
+                name: "Allies".to_string(),
+                relation: 0,
+            }],
+            ..Default::default()
+        };
         let mut character = Character::new();
         character.name = "Me".to_string();
         let data = DataTable::new();

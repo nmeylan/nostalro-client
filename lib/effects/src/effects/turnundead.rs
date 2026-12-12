@@ -10,6 +10,7 @@
 //!   * 5× flash rays (`alpha_center.tga`) — the same shape as
 //!     `Bash`/`HasteUp`, but the rays *shrink* (negative growth) instead of
 //!     growing. Reuses [`super::spike_burst`].
+//!
 //! Phase 2 (frame 50, 30-frame life):
 //!   * 1× expanding ground ring laid flat
 //!     (`ring_liner.tga`), peak alpha 150/255, growth slows at frame 15, fade-out

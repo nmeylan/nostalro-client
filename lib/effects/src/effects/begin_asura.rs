@@ -143,13 +143,12 @@ impl Glyph {
             return;
         }
         if self.process < RAMP_FRAMES {
-            for i in 1..=NUM_LAYERS {
-                self.layer_alpha[i] =
-                    (self.layer_alpha[i] + RAMP_PER_FRAME * frames).min(Self::layer_cap(i));
+            for (i, alpha) in self.layer_alpha.iter_mut().enumerate().take(NUM_LAYERS + 1).skip(1) {
+                *alpha = (*alpha + RAMP_PER_FRAME * frames).min(Self::layer_cap(i));
             }
         } else {
-            for i in 1..NUM_LAYERS {
-                self.layer_alpha[i] = (self.layer_alpha[i] - FADE_PER_FRAME * frames).max(0.0);
+            for alpha in &mut self.layer_alpha[1..NUM_LAYERS] {
+                *alpha = (*alpha - FADE_PER_FRAME * frames).max(0.0);
             }
             if self.process > CORE_HOLD_FRAMES {
                 self.layer_alpha[NUM_LAYERS] =

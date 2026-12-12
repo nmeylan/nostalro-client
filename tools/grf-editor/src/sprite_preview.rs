@@ -210,8 +210,10 @@ impl SpritePreview {
             str_name: None,
             str_time: 0.0,
             camera: {
-                let mut camera = Camera::default();
-                camera.aspect = 1.0;
+                let mut camera = Camera {
+                    aspect: 1.0,
+                    ..Default::default()
+                };
                 camera.set_target(0.0, 0.0, 0.0);
                 camera
             },

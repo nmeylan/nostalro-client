@@ -551,8 +551,10 @@ mod tests {
 
     #[test]
     fn direction_index_rotates_with_yaw() {
-        let mut camera = Camera::default();
-        camera.yaw = std::f32::consts::FRAC_PI_2;
+        let mut camera = Camera {
+            yaw: std::f32::consts::FRAC_PI_2,
+            ..Default::default()
+        };
         assert_eq!(camera.direction_index(), 2);
         camera.yaw = std::f32::consts::PI;
         assert_eq!(camera.direction_index(), 4);
@@ -570,9 +572,11 @@ mod tests {
 
     #[test]
     fn yaw_interpolation_turns_the_short_way_and_settles() {
-        let mut camera = Camera::default();
-        camera.yaw = 10_f32.to_radians();
-        camera.dest_yaw = 350_f32.to_radians();
+        let mut camera = Camera {
+            yaw: 10_f32.to_radians(),
+            dest_yaw: 350_f32.to_radians(),
+            ..Default::default()
+        };
         camera.interpolate(1.0 / 60.0);
         assert!(
             camera.yaw < 10_f32.to_radians(),
@@ -663,8 +667,10 @@ mod tests {
 
     #[test]
     fn indoor_entry_faces_the_fixed_angle_and_rotation_stays_banded() {
-        let mut camera = Camera::default();
-        camera.dest_yaw = std::f32::consts::PI;
+        let mut camera = Camera {
+            dest_yaw: std::f32::consts::PI,
+            ..Default::default()
+        };
         camera.on_map_enter(true, SavedCameraView::default());
         assert!((camera.yaw.to_degrees() - INDOOR_YAW_DEG).abs() < 1e-4);
         assert!((camera.dest_yaw.to_degrees() - INDOOR_YAW_DEG).abs() < 1e-4);

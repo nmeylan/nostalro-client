@@ -91,9 +91,9 @@ impl Effect for BottomLightEffect {
         let m2 = 90.0 / middle;
         let pr_mod = 1.0 + 0.3 * st.pr.to_radians().sin();
         let mut heights = [0.0f32; E_DIVISION];
-        for i in 0..E_DIVISION {
+        for (i, height) in heights.iter_mut().enumerate() {
             let sin_limit_deg = 90.0 + (i as f32 - middle) * m2;
-            heights[i] = self.max_height * sin_limit_deg.to_radians().sin() * pr_mod;
+            *height = self.max_height * sin_limit_deg.to_radians().sin() * pr_mod;
         }
 
         let base_y = self.world_pos[1];

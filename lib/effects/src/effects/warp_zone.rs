@@ -15,7 +15,7 @@
 //! that rise from the ground at an angle and slowly collapse inward
 //! (`distance -= 0.05`/frame, wrapping back to 10), tilting from flat at radius
 //! 10 (`rise_angle = 90 − distance·9`) toward vertical as they shrink. That angle
-//! + slow inward drift is what reads as a 3-D swirling portal rather than a flat
+//! and slow inward drift is what reads as a 3-D swirling portal rather than a flat
 //! disc.
 //!
 //! `EffectId::Warpzone` runs for the spec's `duration_ms` (2.5 s in the

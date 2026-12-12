@@ -282,8 +282,10 @@ mod tests {
 
     #[test]
     fn live_position_sets_then_clears() {
-        let mut guild = Guild::default();
-        guild.members = vec![member(11, 0, true)];
+        let mut guild = Guild {
+            members: vec![member(11, 0, true)],
+            ..Default::default()
+        };
         guild.set_position(11, 150, 160);
         let m = guild.member_by_gid(11).unwrap();
         assert_eq!((m.x, m.y, m.has_live_position), (150, 160, true));

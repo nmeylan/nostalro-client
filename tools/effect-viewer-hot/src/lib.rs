@@ -996,7 +996,7 @@ pub unsafe extern "C" fn hot_update_custom_effect(
 
 /// Collect primitive draws for a registered effect, appending them to the
 /// host-provided draw list. `ctx_ffi` carries the renderer-agnostic camera
-/// + screen dims; if null we substitute defaults (good enough for picker
+/// and screen dims; if null we substitute defaults (good enough for picker
 /// previews that don't drive billboard orientation).
 #[repr(C)]
 #[derive(Clone, Copy)]

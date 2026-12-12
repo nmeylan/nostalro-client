@@ -415,9 +415,9 @@ impl CharCreateWindow {
                 self.raise_stat(i);
             }
         }
-        for i in 0..6 {
+        for (i, stat) in self.stats.iter().enumerate() {
             let y = oy + STAT_INFO_Y + i as f32 * STAT_ROW_H + ui.atlas.line_height / 1.5;
-            ui.text(ox + STAT_INFO_X, y, &self.stats[i].to_string(), TEXT_COLOR);
+            ui.text(ox + STAT_INFO_X, y, &stat.to_string(), TEXT_COLOR);
         }
     }
 

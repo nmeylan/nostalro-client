@@ -6,6 +6,7 @@
 //! Several sprite layers stack, one per layer index (`f1`):
 //!   * Angel2 = `f1` {0,1,2,3} — angel body + wings + two feathers.
 //!   * Angel3 = `f1` {11,10} — hanbok-angel wings + costume body.
+//!
 //! The wing layers (`f1` 1 and 11) respawn every 3 frames through frame 18,
 //! leaving a fan of progressively fainter after-images that reads as a flap.
 //!

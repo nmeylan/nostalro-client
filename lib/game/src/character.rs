@@ -514,8 +514,10 @@ mod tests {
             (991u16, "Crystal Blue".to_string()),
             (992u16, "Wind of Verdure".to_string()),
         ]);
-        let mut data = crate::data_table::DataTable::default();
-        data.item_name = Some(ItemNameTable::from_entries(names.clone(), names));
+        let data = crate::data_table::DataTable {
+            item_name: Some(ItemNameTable::from_entries(names.clone(), names)),
+            ..Default::default()
+        };
 
         let mut char = Character::new();
         char.inventory.apply_normal_items(
