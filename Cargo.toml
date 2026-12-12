@@ -21,6 +21,10 @@ members = [
 ]
 resolver = "2"
 
+[workspace.package]
+edition = "2024"
+rust-version = "1.100.1"
+
 [workspace.dependencies]
 # Needed by server's models crate (workspace = true)
 

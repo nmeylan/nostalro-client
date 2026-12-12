@@ -33,7 +33,7 @@ I also wanted a clear view on what is implemented and what is not.
 
 # Prerequisites
 
-- **Rust toolchain.** The workspace pins Rust `1.97.0` through a `rust-toolchain.toml` file. Install [rustup](https://rustup.rs) and the correct toolchain is selected automatically when we build from the repository root.
+- **Rust toolchain.** The workspace pins Rust `1.100.1` through a `rust-toolchain.toml` file. Install [rustup](https://rustup.rs) and the correct toolchain is selected automatically when we build from the repository root.
 - **`cargo-watch`** (only for the hot-reload development tools). Install it with `cargo install cargo-watch`. The game client and the standalone viewers do not need it.
 - **A running server.** The client is a network client: it connects to a login server.
 - **Game resources.** this repository provides none. See the next section.

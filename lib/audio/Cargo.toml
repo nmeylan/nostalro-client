@@ -1,7 +1,8 @@
 [package]
 name = "ragnarok-audio"
 version = "0.1.0"
-edition = "2024"
+edition.workspace = true
+rust-version.workspace = true
 
 [dependencies]
 tracing = { workspace = true }

@@ -1,7 +1,8 @@
 [package]
 name = "ragnarok-renderer"
 version = "0.1.0"
-edition = "2024"
+edition.workspace = true
+rust-version.workspace = true
 
 [dependencies]
 ragnarok-formats = { workspace = true }
