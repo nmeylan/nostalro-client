@@ -124,7 +124,7 @@ impl WorldMapWindow {
     }
 
     fn request(&mut self, path: String, events: &mut Vec<GameEvent>) {
-        if self.requested.iter().any(|p| *p == path) {
+        if self.requested.contains(&path) {
             return;
         }
         self.requested.push(path.clone());

@@ -189,7 +189,7 @@ impl Effect for GuardEffect {
     }
 
     fn body_tint(&self) -> Option<BodyTint> {
-        if self.params.body_flash && (10..=30).contains(&self.frames) && self.frames % 2 == 0 {
+        if self.params.body_flash && (10..=30).contains(&self.frames) && self.frames.is_multiple_of(2) {
             Some(BodyTint {
                 rgb: [250, 250, 250],
             })

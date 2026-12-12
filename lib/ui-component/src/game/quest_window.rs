@@ -411,11 +411,9 @@ impl InGameWindow for QuestWindow {
         if ui
             .button(VIEW_BTN_ID, view_rect, &VIEW_BTN, "View")
             .clicked()
-        {
-            if let Some(id) = self.selected {
+            && let Some(id) = self.selected {
                 events.push(GameEvent::OpenQuestDetail { quest_id: id });
             }
-        }
         let close2_rect = Rect::new(x + WIN_W - 48.0, footer_y + 2.0, 42.0, 20.0);
         if ui
             .button(FOOTER_CLOSE_BTN_ID, close2_rect, &CLOSE_BTN, "Close")

@@ -747,7 +747,7 @@ impl EffectHolder {
                 && let Some(r) = b.body_recolor
             {
                 let frame = (e.age * 60.0) as u32;
-                if (r.window_frames.0..=r.window_frames.1).contains(&frame) && frame % 2 == 0 {
+                if (r.window_frames.0..=r.window_frames.1).contains(&frame) && frame.is_multiple_of(2) {
                     ch.tint = Some(r.rgb);
                 }
             }
@@ -1775,7 +1775,7 @@ mod tests {
             .alpha_override
             .expect("keyframes should populate alpha_override");
         assert!(
-            a_early >= 0.0 && a_early <= 200.0 / 255.0 + 1e-3,
+            (0.0..=200.0 / 255.0 + 1e-3).contains(&a_early),
             "early alpha within ceiling: {a_early}",
         );
 

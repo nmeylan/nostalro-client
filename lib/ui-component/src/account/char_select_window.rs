@@ -451,12 +451,11 @@ impl CharSelectWindow {
                 events.push(GameEvent::RequestSelectCharacter { slot: slot as u8 });
             }
             let del = Rect::new(ox + DEL_LEFT, btn_y, BTN_W, BTN_H);
-            if ui.button(DEL_ID, del, &DEL_BTN, "del").clicked() && !modal {
-                if let Some(gid) = selected_gid {
+            if ui.button(DEL_ID, del, &DEL_BTN, "del").clicked() && !modal
+                && let Some(gid) = selected_gid {
                     self.open_delete_dialog(gid, 0);
                     events.push(GameEvent::RequestDeleteCharacterReserve { gid });
                 }
-            }
         } else if ui.button(MAKE_ID, action, &MAKE_BTN, "Make").clicked() && !modal {
             events.push(GameEvent::RequestCreateCharacter { slot: slot as u8 });
         }

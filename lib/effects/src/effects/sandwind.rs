@@ -98,7 +98,7 @@ impl Effect for SandwindEffect {
         let current_frame = self.age_frames.floor() as i32;
         let next_frame = self.last_spawn_frame + 1;
         for f in next_frame..=current_frame {
-            if f >= 0 && (f as f32) < SPAWN_WINDOW_FRAMES && (f as u32) % SPAWN_INTERVAL_FRAMES == 0
+            if f >= 0 && (f as f32) < SPAWN_WINDOW_FRAMES && (f as u32).is_multiple_of(SPAWN_INTERVAL_FRAMES)
             {
                 let longitude_deg = 130.0 + self.lcg() * 15.0;
                 let (sn, cs) = longitude_deg.to_radians().sin_cos();

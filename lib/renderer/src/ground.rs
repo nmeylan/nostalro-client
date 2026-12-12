@@ -604,7 +604,7 @@ pub fn pack_cell_lightmap(gnd: &GndFile) -> Vec<u8> {
     let (tex_w, tex_h) = cell_lightmap_size(gnd);
     let (tex_w, tex_h) = (tex_w as usize, tex_h as usize);
     let mut pixels = vec![0u8; tex_w * tex_h * 4];
-    for p in pixels.chunks_exact_mut(4) {
+    for p in pixels.as_chunks_mut::<4>().0 {
         p[3] = 255;
     }
 

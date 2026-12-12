@@ -34,19 +34,12 @@ fn kind(name: &str, archive: &GrfArchive) -> Option<Kind> {
     None
 }
 
+#[derive(Default)]
 pub struct Gallery {
     pub enabled: bool,
     thumbs: HashMap<String, Option<egui::TextureHandle>>,
 }
 
-impl Default for Gallery {
-    fn default() -> Self {
-        Self {
-            enabled: false,
-            thumbs: HashMap::new(),
-        }
-    }
-}
 
 impl Gallery {
     pub fn clear(&mut self) {

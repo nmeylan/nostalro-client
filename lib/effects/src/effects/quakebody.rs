@@ -102,7 +102,7 @@ impl Effect for QuakeBodyEffect {
 
     fn body_tint(&self) -> Option<BodyTint> {
         if self.params.red_tint && self.shaking() {
-            let on = (self.process.floor() as u32) % 2 == 0;
+            let on = (self.process.floor() as u32).is_multiple_of(2);
             Some(BodyTint {
                 rgb: if on { [250, 50, 50] } else { [255, 255, 255] },
             })

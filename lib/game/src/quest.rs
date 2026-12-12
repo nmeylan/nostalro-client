@@ -137,8 +137,8 @@ impl QuestLog {
 
     /// The sole source of required totals: matches by (quest_id, mob_id).
     pub fn update_hunt(&mut self, entry: QuestHuntEntry) {
-        if let Some(i) = self.index_of(entry.quest_id) {
-            if let Some(obj) = self.quests[i]
+        if let Some(i) = self.index_of(entry.quest_id)
+            && let Some(obj) = self.quests[i]
                 .objectives
                 .iter_mut()
                 .find(|o| o.mob_id == entry.mob_id)
@@ -146,7 +146,6 @@ impl QuestLog {
                 obj.current = entry.current;
                 obj.required = entry.required;
             }
-        }
     }
 }
 

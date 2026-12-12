@@ -195,7 +195,7 @@ impl Effect for MultiBodyEffect {
 
     fn body_weapon_light(&self) -> WeaponLight {
         match self.params.weapon_light {
-            WeaponLight::Spark if (self.age_frames as u32) % 2 != 0 => WeaponLight::None,
+            WeaponLight::Spark if !(self.age_frames as u32).is_multiple_of(2) => WeaponLight::None,
             light => light,
         }
     }

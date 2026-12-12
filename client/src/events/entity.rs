@@ -312,22 +312,18 @@ impl App {
             .homunculus
             .as_mut()
             .filter(|h| h.gid == gid)
-        {
-            if matches!(vanish_type, VanishType::Die) {
+            && matches!(vanish_type, VanishType::Die) {
                 h.hp = 0;
             }
-        }
         if let Some(m) = self
             .game
             .companions
             .mercenary
             .as_mut()
             .filter(|m| m.gid == gid)
-        {
-            if matches!(vanish_type, VanishType::Die) {
+            && matches!(vanish_type, VanishType::Die) {
                 m.hp = 0;
             }
-        }
         match vanish_type {
             VanishType::Die => {
                 if let Some(entity) = self.game.world.entities.get_mut(gid) {
@@ -862,11 +858,10 @@ impl App {
             }
             let gained_hide =
                 old_effect_state & OPTION_HIDE == 0 && effect_state & OPTION_HIDE != 0;
-            if gained_hide && self.player_hide_move_blocked() {
-                if let Some(player) = self.game.world.entities.player_mut() {
+            if gained_hide && self.player_hide_move_blocked()
+                && let Some(player) = self.game.world.entities.player_mut() {
                     player.movement.stop();
                 }
-            }
         }
         self.refresh_level_aura(gid);
         self.refresh_boss_aura(gid);
@@ -1240,7 +1235,7 @@ impl App {
         }
         let loaded = match status_icon_info(efst) {
             Some(info) => {
-                let path = ragnarok_resources::texture::effect::named(&info.icon);
+                let path = ragnarok_resources::texture::effect::named(info.icon);
                 match (self.renderer.as_mut(), self.grf.as_ref()) {
                     (Some(r), Some(g)) => r.preload_textures(&[path.as_str()], g),
                     _ => false,
@@ -1927,7 +1922,7 @@ impl App {
         //     "[song-unit] SPAWN      unit_id={unit_id:#x} aid={aid} creator={creator_aid} cell=({x},{y})"
         // );
         if let Some(sfx) = skill_unit_entry_sound(unit_id)
-            && (sfx.one_in <= 1 || self.next_sfx_rand() % sfx.one_in as u32 == 0)
+            && (sfx.one_in <= 1 || self.next_sfx_rand().is_multiple_of(sfx.one_in as u32))
         {
             self.sound_queue.world(sfx.wave.to_string(), world);
         }

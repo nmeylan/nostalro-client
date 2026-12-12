@@ -154,154 +154,6 @@ pub fn build_change_direction_packet(head_dir: u8, dir: u8, packetver: u32) -> V
     pkt.raw
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    // rathena @20120307: parseable_packet(0x0890, 5, clif_parse_ChangeDir, 2, 4)
-    #[test]
-    fn change_direction_wire_layout() {
-        let raw = build_change_direction_packet(2, 5, 20120307);
-        assert_eq!(raw.len(), 5);
-        assert_eq!(u16::from_le_bytes([raw[0], raw[1]]), 0x0890);
-        assert_eq!(i16::from_le_bytes([raw[2], raw[3]]), 2);
-        assert_eq!(raw[4], 5);
-    }
-
-    // WalkToXY body has version-dependent junk padding before the 3-byte position:
-    // pad=0 @20120307 (len5, id0x0437), pad=10 @20050718 (len15, id0x00a7), pad=3 @20040705 (len8, id0x0085)
-    #[test]
-    fn request_move_body_varies_by_packetver() {
-        let modern = build_request_move_packet(10, 20, 20120307);
-        assert_eq!(modern.len(), 5);
-        assert_eq!(u16::from_le_bytes([modern[0], modern[1]]), 0x0437);
-
-        let mid = build_request_move_packet(10, 20, 20050718);
-        assert_eq!(mid.len(), 15);
-        assert_eq!(u16::from_le_bytes([mid[0], mid[1]]), 0x00a7);
-
-        let e20080910 = build_request_move_packet(10, 20, 20080910);
-        assert_eq!(e20080910.len(), 8);
-        assert_eq!(u16::from_le_bytes([e20080910[0], e20080910[1]]), 0x00a7);
-
-        let old = build_request_move_packet(10, 20, 20040705);
-        assert_eq!(old.len(), 8);
-        assert_eq!(u16::from_le_bytes([old[0], old[1]]), 0x0085);
-    }
-
-    #[test]
-    fn use_item_body_varies_by_packetver() {
-        let idx = 10u16;
-        let aid = 222u32;
-
-        let modern = build_use_item_packet(idx, aid, 20120307);
-        assert_eq!(modern.len(), 8);
-        assert_eq!(u16::from_le_bytes([modern[0], modern[1]]), 0x0439);
-        assert_eq!(u16::from_le_bytes([modern[2], modern[3]]), idx);
-        assert_eq!(
-            u32::from_le_bytes([modern[4], modern[5], modern[6], modern[7]]),
-            aid
-        );
-
-        let e20040705 = build_use_item_packet(idx, aid, 20040705);
-        assert_eq!(e20040705.len(), 13);
-        assert_eq!(u16::from_le_bytes([e20040705[0], e20040705[1]]), 0x00a7);
-        assert_eq!(u16::from_le_bytes([e20040705[5], e20040705[6]]), idx);
-        assert_eq!(
-            u32::from_le_bytes([e20040705[9], e20040705[10], e20040705[11], e20040705[12]]),
-            aid
-        );
-
-        let e20040713 = build_use_item_packet(idx, aid, 20040713);
-        assert_eq!(e20040713.len(), 17);
-        assert_eq!(u16::from_le_bytes([e20040713[0], e20040713[1]]), 0x00a7);
-        assert_eq!(u16::from_le_bytes([e20040713[6], e20040713[7]]), idx);
-        assert_eq!(
-            u32::from_le_bytes([e20040713[13], e20040713[14], e20040713[15], e20040713[16]]),
-            aid
-        );
-
-        let e20050718 = build_use_item_packet(idx, aid, 20050718);
-        assert_eq!(e20050718.len(), 12);
-        assert_eq!(u16::from_le_bytes([e20050718[0], e20050718[1]]), 0x009f);
-        assert_eq!(u16::from_le_bytes([e20050718[3], e20050718[4]]), idx);
-        assert_eq!(
-            u32::from_le_bytes([e20050718[8], e20050718[9], e20050718[10], e20050718[11]]),
-            aid
-        );
-
-        // below the earliest ladder entry falls back to the oldest id, clean layout
-        let ancient = build_use_item_packet(idx, aid, 20040101);
-        assert_eq!(ancient.len(), 8);
-        assert_eq!(u16::from_le_bytes([ancient[0], ancient[1]]), 0x00a7);
-    }
-
-    #[test]
-    fn restart_packet_types() {
-        assert_eq!(*build_return_savepoint_packet(20120307).last().unwrap(), 0);
-        assert_eq!(*build_restart_packet(20120307).last().unwrap(), 1);
-    }
-
-    #[test]
-    fn standing_resurrection_builds() {
-        assert!(!build_standing_resurrection_packet(20120307).is_empty());
-    }
-
-    // FROMMC2 (with unique_id) only from 20100105; below that the V1 FROMMC is sent.
-    #[test]
-    fn purchase_frommc_downlevels_below_20100105() {
-        let items = [(2i16, 5i16)];
-
-        let modern = build_purchase_frommc_dispatch(111, 222, &items, 20100105);
-        assert_eq!(u16::from_le_bytes([modern[0], modern[1]]), 0x0801);
-        assert_eq!(modern.len(), 16); // header2+len2+aid4+uid4 + 1*4
-
-        let old = build_purchase_frommc_dispatch(111, 222, &items, 20100104);
-        assert_eq!(u16::from_le_bytes([old[0], old[1]]), 0x0134);
-        assert_eq!(old.len(), 12); // header2+len2+aid4 + 1*4 (no unique_id)
-    }
-
-    #[test]
-    fn adopt_reply_round_trips_through_parser() {
-        let raw = build_adopt_reply_packet(111, 222, true, 20120307);
-        let parsed = packets::packets_parser::parse(&raw, 20120307);
-        let pkt = parsed
-            .as_any()
-            .downcast_ref::<PacketCzJoinBaby>()
-            .expect("expected PacketCzJoinBaby");
-        assert_eq!(pkt.aid, 111);
-        assert_eq!(pkt.gid, 222);
-        assert_eq!(pkt.answer, 1);
-    }
-
-    /// The written message rides along with the placement, in the wide field the
-    /// server reads it from.
-    #[test]
-    fn talkbox_ground_cast_carries_its_message() {
-        let raw = build_use_skill_to_ground_with_talkbox_packet(
-            SkillEnum::RgGraffiti,
-            1,
-            155,
-            182,
-            "hi there",
-            20111102,
-        );
-        assert_eq!(raw.len(), 90);
-        assert_eq!(&raw[..2], &[0xad, 0x08]);
-
-        let parsed = packets::packets_parser::parse(&raw, 20111102);
-        let pkt = parsed
-            .as_any()
-            .downcast_ref::<PacketCzUseSkillTogroundWithtalkbox>()
-            .expect("expected PacketCzUseSkillTogroundWithtalkbox");
-        assert_eq!(pkt.skid, SkillEnum::RgGraffiti.id() as u16);
-        assert_eq!(pkt.selected_level, 1);
-        assert_eq!((pkt.x_pos, pkt.y_pos), (155, 182));
-        let message: String = pkt.contents.iter().take_while(|c| **c != '\0').collect();
-        assert_eq!(message, "hi there");
-    }
-}
-
 pub fn build_zone_enter_packet(session: &Session) -> Vec<u8> {
     let mut pkt = PacketCzEnter2::new(session.packetver);
     pkt.set_aid(session.account_id);
@@ -1684,4 +1536,152 @@ pub fn build_req_delete_related_guild(
     pkt.set_relation(relation);
     pkt.fill_raw();
     pkt.raw
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // rathena @20120307: parseable_packet(0x0890, 5, clif_parse_ChangeDir, 2, 4)
+    #[test]
+    fn change_direction_wire_layout() {
+        let raw = build_change_direction_packet(2, 5, 20120307);
+        assert_eq!(raw.len(), 5);
+        assert_eq!(u16::from_le_bytes([raw[0], raw[1]]), 0x0890);
+        assert_eq!(i16::from_le_bytes([raw[2], raw[3]]), 2);
+        assert_eq!(raw[4], 5);
+    }
+
+    // WalkToXY body has version-dependent junk padding before the 3-byte position:
+    // pad=0 @20120307 (len5, id0x0437), pad=10 @20050718 (len15, id0x00a7), pad=3 @20040705 (len8, id0x0085)
+    #[test]
+    fn request_move_body_varies_by_packetver() {
+        let modern = build_request_move_packet(10, 20, 20120307);
+        assert_eq!(modern.len(), 5);
+        assert_eq!(u16::from_le_bytes([modern[0], modern[1]]), 0x0437);
+
+        let mid = build_request_move_packet(10, 20, 20050718);
+        assert_eq!(mid.len(), 15);
+        assert_eq!(u16::from_le_bytes([mid[0], mid[1]]), 0x00a7);
+
+        let e20080910 = build_request_move_packet(10, 20, 20080910);
+        assert_eq!(e20080910.len(), 8);
+        assert_eq!(u16::from_le_bytes([e20080910[0], e20080910[1]]), 0x00a7);
+
+        let old = build_request_move_packet(10, 20, 20040705);
+        assert_eq!(old.len(), 8);
+        assert_eq!(u16::from_le_bytes([old[0], old[1]]), 0x0085);
+    }
+
+    #[test]
+    fn use_item_body_varies_by_packetver() {
+        let idx = 10u16;
+        let aid = 222u32;
+
+        let modern = build_use_item_packet(idx, aid, 20120307);
+        assert_eq!(modern.len(), 8);
+        assert_eq!(u16::from_le_bytes([modern[0], modern[1]]), 0x0439);
+        assert_eq!(u16::from_le_bytes([modern[2], modern[3]]), idx);
+        assert_eq!(
+            u32::from_le_bytes([modern[4], modern[5], modern[6], modern[7]]),
+            aid
+        );
+
+        let e20040705 = build_use_item_packet(idx, aid, 20040705);
+        assert_eq!(e20040705.len(), 13);
+        assert_eq!(u16::from_le_bytes([e20040705[0], e20040705[1]]), 0x00a7);
+        assert_eq!(u16::from_le_bytes([e20040705[5], e20040705[6]]), idx);
+        assert_eq!(
+            u32::from_le_bytes([e20040705[9], e20040705[10], e20040705[11], e20040705[12]]),
+            aid
+        );
+
+        let e20040713 = build_use_item_packet(idx, aid, 20040713);
+        assert_eq!(e20040713.len(), 17);
+        assert_eq!(u16::from_le_bytes([e20040713[0], e20040713[1]]), 0x00a7);
+        assert_eq!(u16::from_le_bytes([e20040713[6], e20040713[7]]), idx);
+        assert_eq!(
+            u32::from_le_bytes([e20040713[13], e20040713[14], e20040713[15], e20040713[16]]),
+            aid
+        );
+
+        let e20050718 = build_use_item_packet(idx, aid, 20050718);
+        assert_eq!(e20050718.len(), 12);
+        assert_eq!(u16::from_le_bytes([e20050718[0], e20050718[1]]), 0x009f);
+        assert_eq!(u16::from_le_bytes([e20050718[3], e20050718[4]]), idx);
+        assert_eq!(
+            u32::from_le_bytes([e20050718[8], e20050718[9], e20050718[10], e20050718[11]]),
+            aid
+        );
+
+        // below the earliest ladder entry falls back to the oldest id, clean layout
+        let ancient = build_use_item_packet(idx, aid, 20040101);
+        assert_eq!(ancient.len(), 8);
+        assert_eq!(u16::from_le_bytes([ancient[0], ancient[1]]), 0x00a7);
+    }
+
+    #[test]
+    fn restart_packet_types() {
+        assert_eq!(*build_return_savepoint_packet(20120307).last().unwrap(), 0);
+        assert_eq!(*build_restart_packet(20120307).last().unwrap(), 1);
+    }
+
+    #[test]
+    fn standing_resurrection_builds() {
+        assert!(!build_standing_resurrection_packet(20120307).is_empty());
+    }
+
+    // FROMMC2 (with unique_id) only from 20100105; below that the V1 FROMMC is sent.
+    #[test]
+    fn purchase_frommc_downlevels_below_20100105() {
+        let items = [(2i16, 5i16)];
+
+        let modern = build_purchase_frommc_dispatch(111, 222, &items, 20100105);
+        assert_eq!(u16::from_le_bytes([modern[0], modern[1]]), 0x0801);
+        assert_eq!(modern.len(), 16); // header2+len2+aid4+uid4 + 1*4
+
+        let old = build_purchase_frommc_dispatch(111, 222, &items, 20100104);
+        assert_eq!(u16::from_le_bytes([old[0], old[1]]), 0x0134);
+        assert_eq!(old.len(), 12); // header2+len2+aid4 + 1*4 (no unique_id)
+    }
+
+    #[test]
+    fn adopt_reply_round_trips_through_parser() {
+        let raw = build_adopt_reply_packet(111, 222, true, 20120307);
+        let parsed = packets::packets_parser::parse(&raw, 20120307);
+        let pkt = parsed
+            .as_any()
+            .downcast_ref::<PacketCzJoinBaby>()
+            .expect("expected PacketCzJoinBaby");
+        assert_eq!(pkt.aid, 111);
+        assert_eq!(pkt.gid, 222);
+        assert_eq!(pkt.answer, 1);
+    }
+
+    /// The written message rides along with the placement, in the wide field the
+    /// server reads it from.
+    #[test]
+    fn talkbox_ground_cast_carries_its_message() {
+        let raw = build_use_skill_to_ground_with_talkbox_packet(
+            SkillEnum::RgGraffiti,
+            1,
+            155,
+            182,
+            "hi there",
+            20111102,
+        );
+        assert_eq!(raw.len(), 90);
+        assert_eq!(&raw[..2], &[0xad, 0x08]);
+
+        let parsed = packets::packets_parser::parse(&raw, 20111102);
+        let pkt = parsed
+            .as_any()
+            .downcast_ref::<PacketCzUseSkillTogroundWithtalkbox>()
+            .expect("expected PacketCzUseSkillTogroundWithtalkbox");
+        assert_eq!(pkt.skid, SkillEnum::RgGraffiti.id() as u16);
+        assert_eq!(pkt.selected_level, 1);
+        assert_eq!((pkt.x_pos, pkt.y_pos), (155, 182));
+        let message: String = pkt.contents.iter().take_while(|c| **c != '\0').collect();
+        assert_eq!(message, "hi there");
+    }
 }

@@ -355,8 +355,8 @@ impl App {
                             &entity.emotion,
                             &self.game.assets.emotion_act,
                             &self.game.assets.emotion_textures,
-                        ) {
-                            if let Some((action_idx, delay_ms, frames)) =
+                        )
+                            && let Some((action_idx, delay_ms, frames)) =
                                 ragnarok_game::emotion::emote_timing(emo_act, emo.emotion_type)
                             {
                                 let motion_idx =
@@ -387,7 +387,6 @@ impl App {
                                     }
                                 }
                             }
-                        }
 
                         if let (Some(marker), Some(emo_act), Some(emo_tex)) = (
                             self.game.quest_markers.get(&entry.id),
@@ -986,7 +985,7 @@ impl App {
                         }
                     };
                     project_cell_offset(
-                        (cx as f32, cy as f32),
+                        (cx, cy),
                         offset,
                         gat,
                         coords?,

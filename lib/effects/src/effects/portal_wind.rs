@@ -89,7 +89,7 @@ pub const PORTAL_WIND3: PortalWindConfig = PortalWindConfig {
     max_height_base: 28.0 * STORMKICK_GUST_SCALE,
     max_height_step: -5.0 * STORMKICK_GUST_SCALE,
     distance_base: 6.0 * STORMKICK_GUST_SCALE,
-    distance_step: -1.0 * STORMKICK_GUST_SCALE,
+    distance_step: -STORMKICK_GUST_SCALE,
     distance_jitter: 0.0,
     body_light_frames: (0, -1),
     body_light_rgb: [255, 255, 255],
@@ -397,10 +397,10 @@ mod tests {
         assert_eq!(f.len(), 4, "4 PP_WIND slots");
         for (i, &(arc, rot, bot)) in f.iter().enumerate() {
             assert!((arc - 33.0).abs() < 0.01, "arc {arc} after 1 step");
-            let expected_rot = ((ROT_START_DEG[i] + 5.0).to_radians()) as f32;
+            let expected_rot = (ROT_START_DEG[i] + 5.0).to_radians();
             assert!((rot - expected_rot).abs() < 1e-4, "slot {i} rotation");
             assert!(
-                bot >= 4.5 && bot <= 4.53,
+                (4.5..=4.53).contains(&bot),
                 "slot {i} distance {bot} within init range"
             );
         }

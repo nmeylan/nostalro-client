@@ -39,11 +39,10 @@ impl CompanionAi {
     /// Basic/cast tactic for an actor. In PVP mode a player resolves against the
     /// PVP tactic table by friend class; otherwise the per-mob table is used.
     fn actor_tact(&self, ctx: &AiContext, a: &crate::context::ActorView) -> (i32, i32) {
-        if ctx.params.pvp_mode && a.is_player {
-            if let Some(t) = ctx.pvp_tactic((ctx.friend_class)(a.gid)) {
+        if ctx.params.pvp_mode && a.is_player
+            && let Some(t) = ctx.pvp_tactic((ctx.friend_class)(a.gid)) {
                 return (i32::from(t.basic), i32::from(t.cast));
             }
-        }
         (
             self.tact_basic(ctx, a.class_id),
             self.tact_cast(ctx, a.class_id),
@@ -109,13 +108,11 @@ impl CompanionAi {
             return true;
         }
         // Enemy is attacking another player → that player's kill.
-        if tt > 0 {
-            if let Some(tta) = self.actor(ctx, tt) {
-                if tta.is_player {
+        if tt > 0
+            && let Some(tta) = self.actor(ctx, tt)
+                && tta.is_player {
                     return false;
                 }
-            }
-        }
         // Otherwise KS only if some other non-friend player is already on it.
         !ctx.actors.iter().any(|o| {
             o.is_player && !self.is_friend_or_self(ctx, o.gid) && o.target_gid == Some(target)
@@ -211,7 +208,7 @@ impl CompanionAi {
             let v2 = self.target_class(ctx, a.target_gid.unwrap_or(0));
 
             let attack_family = 0 < tact
-                && (tact < 5 || tact > 9)
+                && !(5..=9).contains(&tact)
                 && aggro == 1
                 && (!ctx.params.do_not_attack_moving || mc != 1)
                 && (tact != 14 || !ctx.params.attack_last_full_sp || sp_pct == 100);

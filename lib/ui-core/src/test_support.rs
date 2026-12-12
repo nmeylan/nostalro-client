@@ -65,3 +65,9 @@ impl TestFrame {
         )
     }
 }
+
+impl Default for TestFrame {
+    fn default() -> Self {
+        Self::new()
+    }
+}

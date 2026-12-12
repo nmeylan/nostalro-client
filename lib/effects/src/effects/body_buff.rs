@@ -169,7 +169,7 @@ impl Effect for BodyBuffEffect {
 
     fn body_tint(&self) -> Option<BodyTint> {
         let rgb = match self.params.flicker {
-            Some(f) if (self.rng >> 16) % f.one_in == 0 => f.tint,
+            Some(f) if (self.rng >> 16).is_multiple_of(f.one_in) => f.tint,
             _ => self.params.tint,
         };
         Some(BodyTint { rgb })

@@ -159,14 +159,14 @@ impl Effect for BlessingEffect {
                 continue;
             }
             let fu = f as u32;
-            if fu <= BLESSING_SPAWN_END_FRAME && fu % BLESSING_SPAWN_PERIOD_FRAMES == 0 {
+            if fu <= BLESSING_SPAWN_END_FRAME && fu.is_multiple_of(BLESSING_SPAWN_PERIOD_FRAMES) {
                 let alpha_at_spawn = ((200.0 - fu as f32 * 6.0) / 255.0).clamp(0.0, 1.0);
                 self.angels.push(AngelParticle {
                     spawn_frame: f as f32,
                     alpha_at_spawn,
                 });
             }
-            if (f as f32) <= PARENT_DURATION_FRAMES && fu % TWINKLE_SPAWN_PERIOD_FRAMES == 0 {
+            if (f as f32) <= PARENT_DURATION_FRAMES && fu.is_multiple_of(TWINKLE_SPAWN_PERIOD_FRAMES) {
                 self.spawn_twinkle();
             }
         }

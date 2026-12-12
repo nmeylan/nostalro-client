@@ -313,7 +313,7 @@ impl InGameWindow for MinimapWindow {
             });
         }
 
-        let mark_visible = (ui.elapsed_secs / MARK_BLINK_SECS) as u32 % 2 == 0;
+        let mark_visible = ((ui.elapsed_secs / MARK_BLINK_SECS) as u32).is_multiple_of(2);
         let mut hovered_name: Option<(f32, f32, String)> = None;
         for marker in &self.entity_markers {
             let Some((sx, sy)) = self.map_to_screen(marker.x, marker.y, uv_min, uv_max, x, y)

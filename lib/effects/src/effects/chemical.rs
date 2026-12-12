@@ -350,12 +350,11 @@ impl ChemicalEffect {
             }
         }
 
-        if let Some((wave, at)) = self.params.sfx {
-            if !self.sfx_fired && self.age >= at {
+        if let Some((wave, at)) = self.params.sfx
+            && !self.sfx_fired && self.age >= at {
                 self.sfx_fired = true;
                 self.pending_sfx = Some(wave);
             }
-        }
     }
 
     fn band_corners(&self, near: f32, far: f32, lateral: f32, width: f32, y: f32) -> [[f32; 3]; 4] {

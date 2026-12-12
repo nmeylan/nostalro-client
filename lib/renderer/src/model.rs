@@ -1213,12 +1213,12 @@ fn preload_rsm_textures(
     queue: &wgpu::Queue,
 ) {
     for tex_name in &rsm.textures {
-        let path = ragnarok_resources::texture::named(&tex_name);
+        let path = ragnarok_resources::texture::named(tex_name);
         texture_cache.get_or_load(&path, grf, device, queue, false);
     }
     for node in &rsm.nodes {
         for tex_name in &node.texture_names {
-            let path = ragnarok_resources::texture::named(&tex_name);
+            let path = ragnarok_resources::texture::named(tex_name);
             texture_cache.get_or_load(&path, grf, device, queue, false);
         }
     }

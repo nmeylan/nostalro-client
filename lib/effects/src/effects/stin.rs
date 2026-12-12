@@ -310,11 +310,10 @@ impl StinEffect {
     }
 
     fn step_frame(&mut self) {
-        if let SpawnKind::Staggered = self.params.spawn {
-            if self.frame < 5 {
+        if let SpawnKind::Staggered = self.params.spawn
+            && self.frame < 5 {
                 self.spawn_swirl(self.frame as f32, 0.0);
             }
-        }
 
         let p = self.params;
         let target = self.target;

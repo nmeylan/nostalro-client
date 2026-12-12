@@ -72,17 +72,14 @@ use ragnarok_formats::rsw::{RswFile, RswObject};
 use std::sync::Arc;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Default)]
 pub enum BackgroundMode {
     Clear,
     GroundProxy,
+    #[default]
     RswMap,
 }
 
-impl Default for BackgroundMode {
-    fn default() -> Self {
-        BackgroundMode::RswMap
-    }
-}
 
 pub enum UiTextureRef {
     FontAtlas,
@@ -201,7 +198,7 @@ fn build_effect_records<'tex>(
         logical_w,
         logical_h,
         white_bind_group,
-        &texture_lookup,
+        texture_lookup,
     ));
     for renderer in primitives.iter() {
         records.extend(renderer.prepare(effect_draws, camera, white_bind_group, &texture_lookup));
@@ -870,7 +867,7 @@ impl Renderer {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("main"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                    view: &view,
+                    view,
                     depth_slice: None,
                     resolve_target: None,
                     ops: wgpu::Operations {
@@ -944,7 +941,7 @@ impl Renderer {
                 self.effect_dispatcher.dispatch(
                     behind_records,
                     &mut encoder,
-                    &view,
+                    view,
                     depth_view,
                     &self.device.device,
                     &self.device.queue,
@@ -960,7 +957,7 @@ impl Renderer {
             ragnarok_profiling::profile_scope!("sprite");
             self.sprite_renderer.render(
                 &mut encoder,
-                &view,
+                view,
                 Some(depth_view),
                 &self.device.device,
                 &self.device.queue,
@@ -976,7 +973,7 @@ impl Renderer {
             ragnarok_profiling::profile_scope!("silhouette");
             self.sprite_renderer.render_silhouette(
                 &mut encoder,
-                &view,
+                view,
                 depth_view,
                 &self.device.device,
                 &self.device.queue,
@@ -996,7 +993,7 @@ impl Renderer {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("water"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                    view: &view,
+                    view,
                     depth_slice: None,
                     resolve_target: None,
                     ops: wgpu::Operations {
@@ -1026,7 +1023,7 @@ impl Renderer {
             ragnarok_profiling::profile_scope!("effect-sprite");
             self.effect_sprite_renderer.render(
                 &mut encoder,
-                &view,
+                view,
                 Some(depth_view),
                 &self.device.device,
                 &self.device.queue,
@@ -1053,7 +1050,7 @@ impl Renderer {
             self.effect_dispatcher.dispatch(
                 records,
                 &mut encoder,
-                &view,
+                view,
                 depth_view,
                 &self.device.device,
                 &self.device.queue,

@@ -70,10 +70,10 @@ pub const TALKBOX_MESSAGE_MAX_LEN: usize = 79;
 /// The destination to answer a Teleport warp list with, when the list is the
 /// single `Random` entry a level 1 cast produces. A level 2 cast adds the save
 /// point, and any longer list has a real choice in it, so both return `None`.
-pub fn teleport_lvl1_destination<'a>(
+pub fn teleport_lvl1_destination(
     skill: SkillEnum,
-    destinations: &'a [String],
-) -> Option<&'a str> {
+    destinations: &[String],
+) -> Option<&str> {
     if skill != SkillEnum::AlTeleport {
         return None;
     }

@@ -410,11 +410,10 @@ pub unsafe extern "C" fn hot_on_action(state_ptr: *mut (), action_code: u32) {
         ACTION_PREV_FILTER => state.cycle_filter(false),
         ACTION_FOV_NARROWER => state.adjust_fov(0.9),
         ACTION_FOV_WIDER => state.adjust_fov(1.1),
-        ACTION_STEP_FRAME => {
-            if state.paused {
+        ACTION_STEP_FRAME
+            if state.paused => {
                 state.step_pending = true;
             }
-        }
         _ => {}
     }
 }

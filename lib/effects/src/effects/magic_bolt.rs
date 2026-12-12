@@ -361,7 +361,7 @@ impl Effect for MagicBoltEffect {
             }
 
             let ring_age = life - bolt.impact_life;
-            if ring_age >= 0.0 && ring_age <= RING_LIFE_FRAMES {
+            if (0.0..=RING_LIFE_FRAMES).contains(&ring_age) {
                 self.push_ring(out, ring_age);
             }
         }

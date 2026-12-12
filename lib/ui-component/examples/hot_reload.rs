@@ -267,14 +267,11 @@ fn main() {
     let mut example_name = "inventory".to_string();
     let mut i = 1;
     while i < args.len() {
-        match args[i].as_str() {
-            "--example" => {
-                i += 1;
-                if i < args.len() {
-                    example_name = args[i].clone();
-                }
+        if args[i].as_str() == "--example" {
+            i += 1;
+            if i < args.len() {
+                example_name = args[i].clone();
             }
-            _ => {}
         }
         i += 1;
     }
@@ -308,8 +305,8 @@ fn main() {
 
     shared::UiExampleApp::new("Hot Reload", win_w, win_h, move |ctx| {
         // Poll for dylib changes (mtime check is cheap)
-        if let Some(mtime) = dylib_mtime(&dylib_path) {
-            if mtime > last_mtime {
+        if let Some(mtime) = dylib_mtime(&dylib_path)
+            && mtime > last_mtime {
                 last_mtime = mtime;
                 reload_counter += 1;
                 let tmp_path = dylib_path.with_extension(format!("hot{reload_counter}.so"));
@@ -351,7 +348,6 @@ fn main() {
                     let _ = std::fs::remove_file(prev);
                 }
             }
-        }
 
         if ctx.ui.has_grf_textures && !grf_initialized {
             let cache_ptr = &ctx.texture_size as *const &dyn Fn(&str) -> Option<(u32, u32)>;

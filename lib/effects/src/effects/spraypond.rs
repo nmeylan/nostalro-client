@@ -114,12 +114,12 @@ impl Effect for SpraypondEffect {
                     continue;
                 }
                 let fu = f as u32;
-                if fu % CREST_SPAWN_PERIOD_FRAMES == 0 {
+                if fu.is_multiple_of(CREST_SPAWN_PERIOD_FRAMES) {
                     self.crests.push(Burst {
                         spawn_frame: f as f32,
                     });
                 }
-                if fu % RING_SPAWN_PERIOD_FRAMES == 0 {
+                if fu.is_multiple_of(RING_SPAWN_PERIOD_FRAMES) {
                     self.rings.push(Burst {
                         spawn_frame: f as f32,
                     });

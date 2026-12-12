@@ -441,12 +441,11 @@ impl SpritePreview {
             self.global_uniforms
                 .update_light(&self.queue, &model_light());
         }
-        if matches!(self.content, Content::Gr2) {
-            if let (Some(gr2), Some(pose)) = (&self.gr2, &self.gr2_pose) {
+        if matches!(self.content, Content::Gr2)
+            && let (Some(gr2), Some(pose)) = (&self.gr2, &self.gr2_pose) {
                 let clip = &self.gr2_clips[self.gr2_action];
                 gr2.set_palette(&self.queue, &gr2_palette(clip, pose, self.gr2_time));
             }
-        }
 
         let mut encoder = self.device.create_command_encoder(&Default::default());
         match self.content {
@@ -599,7 +598,7 @@ impl SpritePreview {
         }
         self.readback.unmap();
 
-        for px in pixels.chunks_exact_mut(4) {
+        for px in pixels.as_chunks_mut::<4>().0 {
             px[3] = 255;
         }
         pixels

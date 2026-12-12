@@ -444,12 +444,10 @@ impl InGameWindow for GraphicOptionsWindow {
             if let Some(idx) =
                 self.dropdown
                     .show_overlay(ui, overlay, UI_SCALE_OPTION_BASE, &label_refs)
-            {
-                if idx != self.selected_ui_scale {
+                && idx != self.selected_ui_scale {
                     self.selected_ui_scale = idx;
                     changed = true;
                 }
-            }
         }
 
         if changed {

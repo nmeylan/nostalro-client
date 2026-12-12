@@ -141,7 +141,7 @@ impl Effect for HealSpEffect {
             for f in next_frame..=current_frame {
                 if f >= 0
                     && (f as f32) <= PARENT_DURATION_FRAMES
-                    && (f as u32) % SPAWN_PERIOD_FRAMES == 0
+                    && (f as u32).is_multiple_of(SPAWN_PERIOD_FRAMES)
                 {
                     self.spawn_particle();
                 }

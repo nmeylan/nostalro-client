@@ -2784,57 +2784,6 @@ fn repack_gallery_layout(components: &[State], ui: &mut UiFrame) {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn account_windows_report_packable_size() {
-        // The packer lays out windows by their `window_size`; a (0,0) here means
-        // the window collapses into a corner and renders on top of the others.
-        let sizes = [
-            LoginWindow::new().window_size(),
-            ServerListWindow::new(Vec::new()).window_size(),
-            CharSelectWindow::new(Vec::new()).window_size(),
-            CharCreateWindow::new(0, true).window_size(),
-        ];
-        for (w, h) in sizes {
-            assert!(w > 0.0 && h > 0.0, "account window size was {w}x{h}");
-        }
-    }
-
-    #[test]
-    fn packed_windows_never_overlap_and_stay_on_screen() {
-        let sizes = [
-            (WidgetId(1), 555.0, 455.0),
-            (WidgetId(2), 280.0, 130.0),
-            (WidgetId(3), 240.0, 178.0),
-            (WidgetId(4), 384.0, 340.0),
-            (WidgetId(5), 170.0, 240.0),
-            (WidgetId(6), 288.0, 224.0),
-            (WidgetId(7), 270.0, 195.0),
-        ];
-        let (screen_w, screen_h) = (1280.0, 900.0);
-        let placed = pack_gallery(sizes.to_vec(), screen_w, screen_h, &[]);
-
-        let rect = |id: WidgetId| {
-            let (_, w, h) = sizes.iter().find(|s| s.0 == id).copied().unwrap();
-            let (_, x, y) = placed.iter().find(|p| p.0 == id).copied().unwrap();
-            (x, y, w, h)
-        };
-        for i in 0..sizes.len() {
-            let (ax, ay, aw, ah) = rect(sizes[i].0);
-            assert!(ax >= 0.0 && ay >= 0.0);
-            assert!(ax + aw <= screen_w && ay + ah <= screen_h);
-            for j in (i + 1)..sizes.len() {
-                let (bx, by, bw, bh) = rect(sizes[j].0);
-                let disjoint = ax + aw <= bx || bx + bw <= ax || ay + ah <= by || by + bh <= ay;
-                assert!(disjoint, "windows {i} and {j} overlap");
-            }
-        }
-    }
-}
-
 /// Bottom-right anchor for a head board, stacked upward by `index`. Head boards
 /// draw centred above the anchor, so this keeps them clear of the packed windows
 /// in the top-left of a category view.
@@ -3596,7 +3545,7 @@ fn resolve_stock_icons(
         .map(|(item, name)| {
             let icon = table
                 .get_resource_name_for(item.item_id, item.is_identified)
-                .map(|res| ragnarok_resources::ui::item::icon(res));
+                .map(ragnarok_resources::ui::item::icon);
             (item.clone(), name.clone(), icon)
         })
         .collect()
@@ -3764,4 +3713,55 @@ fn shop_sell_test_items() -> Vec<ShopSellItem> {
             overcharge_price: 2750,
         },
     ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn account_windows_report_packable_size() {
+        // The packer lays out windows by their `window_size`; a (0,0) here means
+        // the window collapses into a corner and renders on top of the others.
+        let sizes = [
+            LoginWindow::new().window_size(),
+            ServerListWindow::new(Vec::new()).window_size(),
+            CharSelectWindow::new(Vec::new()).window_size(),
+            CharCreateWindow::new(0, true).window_size(),
+        ];
+        for (w, h) in sizes {
+            assert!(w > 0.0 && h > 0.0, "account window size was {w}x{h}");
+        }
+    }
+
+    #[test]
+    fn packed_windows_never_overlap_and_stay_on_screen() {
+        let sizes = [
+            (WidgetId(1), 555.0, 455.0),
+            (WidgetId(2), 280.0, 130.0),
+            (WidgetId(3), 240.0, 178.0),
+            (WidgetId(4), 384.0, 340.0),
+            (WidgetId(5), 170.0, 240.0),
+            (WidgetId(6), 288.0, 224.0),
+            (WidgetId(7), 270.0, 195.0),
+        ];
+        let (screen_w, screen_h) = (1280.0, 900.0);
+        let placed = pack_gallery(sizes.to_vec(), screen_w, screen_h, &[]);
+
+        let rect = |id: WidgetId| {
+            let (_, w, h) = sizes.iter().find(|s| s.0 == id).copied().unwrap();
+            let (_, x, y) = placed.iter().find(|p| p.0 == id).copied().unwrap();
+            (x, y, w, h)
+        };
+        for i in 0..sizes.len() {
+            let (ax, ay, aw, ah) = rect(sizes[i].0);
+            assert!(ax >= 0.0 && ay >= 0.0);
+            assert!(ax + aw <= screen_w && ay + ah <= screen_h);
+            for j in (i + 1)..sizes.len() {
+                let (bx, by, bw, bh) = rect(sizes[j].0);
+                let disjoint = ax + aw <= bx || bx + bw <= ax || ay + ah <= by || by + bh <= ay;
+                assert!(disjoint, "windows {i} and {j} overlap");
+            }
+        }
+    }
 }

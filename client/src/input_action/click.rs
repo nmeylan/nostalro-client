@@ -233,14 +233,14 @@ impl App {
                             .resolve_cast_skill(skill)
                             .map(|(_, range)| range as i32)
                             .unwrap_or(1);
-                        let dx = (px as i32 - cx as i32).abs();
-                        let dy = (py as i32 - cy as i32).abs();
+                        let dx = (px as i32 - cx).abs();
+                        let dy = (py as i32 - cy).abs();
                         if dx.max(dy) <= skill_range {
                             self.cast_on_ground(skill, level, cx as i16, cy as i16);
                         } else {
                             self.game.pending_casts.pending_ground_cast =
                                 Some((skill, level, cx as i16, cy as i16));
-                            self.try_move_toward(cx as i32, cy as i32, px, py, skill_range);
+                            self.try_move_toward(cx, cy, px, py, skill_range);
                         }
                     }
                     skill_cast = true;

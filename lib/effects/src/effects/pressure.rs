@@ -242,8 +242,8 @@ impl Effect for PressureEffect {
             self.push_icon(out, self.icon_pos, self.icon_spin_deg, self.icon_alpha);
         }
 
-        if let Some(age) = self.ring_age() {
-            if age < RING_LIFE_FRAMES {
+        if let Some(age) = self.ring_age()
+            && age < RING_LIFE_FRAMES {
                 let distance = RING_START_DISTANCE * RING_GROWTH_PER_FRAME.powf(age);
                 let alpha = if age < RING_FADE_IN_FRAMES {
                     RING_PEAK_ALPHA * (age / RING_FADE_IN_FRAMES)
@@ -272,7 +272,6 @@ impl Effect for PressureEffect {
                     });
                 }
             }
-        }
     }
 
     fn take_camera_shake(&mut self) -> Option<CameraShake> {

@@ -226,7 +226,7 @@ impl Sparkle {
             age: 0.0,
             initial_longitude_deg: (index as f32 * 47.0) % 360.0,
             radius: SPARKLE_BASE_RADIUS + k * SPARKLE_RADIUS_STEP / 2.0,
-            long_speed_deg: if index % 2 == 0 {
+            long_speed_deg: if index.is_multiple_of(2) {
                 SPARKLE_LONG_SPEED_DEG
             } else {
                 -SPARKLE_LONG_SPEED_DEG

@@ -145,6 +145,6 @@ impl App {
             .item_resource
             .as_ref()
             .and_then(|t| t.get_resource_name_for(nameid, identified))
-            .map(|name| ragnarok_resources::ui::item::icon(name))
+            .map(ragnarok_resources::ui::item::icon)
     }
 }

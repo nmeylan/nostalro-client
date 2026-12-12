@@ -194,6 +194,11 @@ fn clip_to_grid(
     (enter <= exit).then_some((enter, exit))
 }
 
+pub use ragnarok_renderer::sprite_projection::cell_world_pos;
+pub use ragnarok_renderer::sprite_projection::entity_ground_gradient;
+pub use ragnarok_renderer::sprite_projection::project_entity_screen as entity_screen_params;
+pub use ragnarok_renderer::sprite_projection::project_world_screen;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -279,8 +284,3 @@ mod tests {
         );
     }
 }
-
-pub use ragnarok_renderer::sprite_projection::cell_world_pos;
-pub use ragnarok_renderer::sprite_projection::entity_ground_gradient;
-pub use ragnarok_renderer::sprite_projection::project_entity_screen as entity_screen_params;
-pub use ragnarok_renderer::sprite_projection::project_world_screen;

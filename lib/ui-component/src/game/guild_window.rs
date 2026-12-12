@@ -445,11 +445,10 @@ impl InGameWindow for GuildWindow {
         }
 
         let tab_y = y + TITLE_H;
-        if let Some(tab) = self.build_tab_strip(ui, x, tab_y) {
-            if let Some(atype) = tab.request_type() {
+        if let Some(tab) = self.build_tab_strip(ui, x, tab_y)
+            && let Some(atype) = tab.request_type() {
                 events.push(GameEvent::RequestGuildMenu { atype });
             }
-        }
 
         let content_y = tab_y + TAB_H;
         Self::fill(ui, x, content_y, WIN_W, CONTENT_H, TAB_ACTIVE);
@@ -514,7 +513,7 @@ impl GuildWindow {
                 clicked_tab = Some(self.tab);
             }
             ui.text(tx + 4.0 + TAB_PAD[i], tab_y + TAB_H - 7.0, label, TEXT);
-            start_x = start_x + TAB_WIDTH[i];
+            start_x += TAB_WIDTH[i];
         }
         clicked_tab
     }
@@ -869,7 +868,7 @@ impl GuildWindow {
             ui.text(lv_x, baseline, &m.level.to_string(), color);
             ui.text(note_x, baseline, &m.note, color);
             let devotion = if total_exp > 0 {
-                (m.contribution_exp as i64 * 100 / total_exp) as i64
+                m.contribution_exp as i64 * 100 / total_exp
             } else {
                 0
             };
@@ -1159,7 +1158,7 @@ impl GuildWindow {
 
             let name_color = if dim { OFFLINE_COLOR } else { TEXT };
             let display = format_skill_display_name(&s.skill, data.skill_name.as_ref());
-            ui.text(x + 45.0, row_y + 12.0, &display, name_color);
+            ui.text(x + 45.0, row_y + 12.0, display, name_color);
             ui.text(
                 x + 45.0,
                 row_y + 25.0,

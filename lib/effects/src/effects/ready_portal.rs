@@ -74,7 +74,7 @@ impl ReadyPortalDiscEmitter {
             for f in next_frame..=current_frame {
                 if f >= 0
                     && (f as f32) <= spawn_window_frames
-                    && (f as u32) % DISC_SPAWN_PERIOD_FRAMES == 0
+                    && (f as u32).is_multiple_of(DISC_SPAWN_PERIOD_FRAMES)
                 {
                     let initial_age = (self.age_frames - f as f32).max(0.0);
                     self.discs.push(Disc {

@@ -408,7 +408,7 @@ impl HoverState {
         self.move_deg = (self.move_deg + 2) % 360;
         match target {
             Some(target) => {
-                if self.move_deg % 30 == 0 {
+                if self.move_deg.is_multiple_of(30) {
                     self.now += (target - self.now).signum();
                 }
             }

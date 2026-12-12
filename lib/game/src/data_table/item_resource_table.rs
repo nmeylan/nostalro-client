@@ -66,12 +66,12 @@ impl ItemResourceTable {
 
     pub fn item_icon_path(&self, item_id: u16) -> Option<String> {
         self.get_resource_name(item_id)
-            .map(|name| ragnarok_resources::ui::item::icon(name))
+            .map(ragnarok_resources::ui::item::icon)
     }
 
     pub fn item_sprite_path(&self, item_id: u16, is_identified: bool) -> Option<String> {
         self.get_resource_name_for(item_id, is_identified)
-            .map(|name| ragnarok_resources::sprite::item::of(name))
+            .map(ragnarok_resources::sprite::item::of)
     }
 }
 

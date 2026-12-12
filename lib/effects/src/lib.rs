@@ -253,13 +253,10 @@ pub fn effect_spr_paths() -> Vec<&'static str> {
         let Ok(id) = EffectId::try_from_value(value) else {
             continue;
         };
-        match effect_spec(id) {
-            Some(
+        if let Some(
                 spec::EffectSpec::Spr { sprite, .. } | spec::EffectSpec::SprBurst { sprite, .. },
-            ) => {
-                seen.insert(sprite);
-            }
-            _ => {}
+            ) = effect_spec(id) {
+            seen.insert(sprite);
         }
     }
     seen.into_iter().collect()

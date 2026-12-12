@@ -78,7 +78,7 @@ impl Effect for VenomDust2Effect {
                 break;
             }
             let local = frame - birth;
-            if local >= 0.0 && local <= PARTICLE_LIFE {
+            if (0.0..=PARTICLE_LIFE).contains(&local) {
                 for m in 0..MOTES_PER_TICK {
                     self.push_particle(out, birth_idx.wrapping_mul(7).wrapping_add(m), local);
                 }

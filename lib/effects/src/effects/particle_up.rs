@@ -192,7 +192,7 @@ impl ParticleUpEffect {
     fn step_frame(&mut self) {
         if self.frame >= self.params.spawn_start
             && self.frame <= self.params.spawn_end
-            && (self.frame - self.params.spawn_start) % SPAWN_PERIOD == 0
+            && (self.frame - self.params.spawn_start).is_multiple_of(SPAWN_PERIOD)
         {
             self.spawn_burst();
         }

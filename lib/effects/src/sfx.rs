@@ -569,7 +569,7 @@ fn emit_cue(
         }
         SfxTiming::AtFrameChance { frame, one_in } => {
             let f = frame as i32;
-            if f > prev && f <= cur && one_in > 0 && next_rand(rng) % one_in as u32 == 0 {
+            if f > prev && f <= cur && one_in > 0 && next_rand(rng).is_multiple_of(one_in as u32) {
                 push(rng);
             }
         }

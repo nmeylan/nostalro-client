@@ -203,8 +203,8 @@ impl<F: FnMut(&mut ExampleCtx)> UiExampleApp<F> {
         // Lazily load any Named textures not yet in cache from GRF
         if let Some(grf) = &self.grf {
             for call in &draw_calls {
-                if let UiTextureRef::Named(name) = &call.texture {
-                    if gpu.texture_cache.get(name).is_none() {
+                if let UiTextureRef::Named(name) = &call.texture
+                    && gpu.texture_cache.get(name).is_none() {
                         gpu.texture_cache.get_or_load(
                             name,
                             grf,
@@ -213,7 +213,6 @@ impl<F: FnMut(&mut ExampleCtx)> UiExampleApp<F> {
                             true,
                         );
                     }
-                }
             }
         }
 

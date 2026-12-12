@@ -387,8 +387,8 @@ impl InGameWindow for StorageWindow {
                         events.push(GameEvent::RequestMoveItemBodyToStore { index, count: 1 });
                     }
                 }
-            } else if source_id == CART_WINDOW_ID {
-                if let Some(it) = character.cart.get_item(index) {
+            } else if source_id == CART_WINDOW_ID
+                && let Some(it) = character.cart.get_item(index) {
                     let count = it.count;
                     if count > 1 {
                         self.open_qty_dialog(PendingMove::DepositCart { index }, count, &it.name);
@@ -396,7 +396,6 @@ impl InGameWindow for StorageWindow {
                         events.push(GameEvent::RequestMoveItemCartToStore { index, count: 1 });
                     }
                 }
-            }
         }
 
         // --- Scrollbar ---
@@ -504,6 +503,52 @@ impl InGameWindow for StorageWindow {
 
         ui.has_grf_textures = prev_grf;
         events
+    }
+}
+
+impl StorageWindow {
+    /// Deposit an inventory item (e.g. double-click while storage is open):
+    /// stacks open the quantity dialog, singles move immediately.
+    pub fn begin_deposit_body(&mut self, character: &Character, index: u16) -> Vec<GameEvent> {
+        let (count, name) = character
+            .inventory
+            .get_item(index)
+            .map(|i| (i.count, i.name.clone()))
+            .unwrap_or((0, String::new()));
+        if count <= 0 {
+            return Vec::new();
+        }
+        if count > 1 {
+            self.open_qty_dialog(PendingMove::DepositBody { index }, count, &name);
+            Vec::new()
+        } else {
+            vec![GameEvent::RequestMoveItemBodyToStore { index, count: 1 }]
+        }
+    }
+
+    /// Withdraw would create a new inventory slot but the player is already at
+    /// the 100-distinct-item cap: refuse client-side like the original game.
+    pub fn begin_withdraw(&mut self, character: &Character, index: u16) -> Vec<GameEvent> {
+        let Some(item) = character.storage.get_item(index) else {
+            return Vec::new();
+        };
+        let (item_id, count) = (item.item_id, item.count);
+        let creates_new_slot = !character
+            .inventory
+            .all_items()
+            .iter()
+            .any(|i| i.item_id == item_id && i.item_type.is_stackable());
+        if creates_new_slot && character.inventory.all_items().len() >= 100 {
+            return vec![GameEvent::ShowSystemMessage {
+                message: "Cannot withdraw: inventory is full.".to_string(),
+            }];
+        }
+        if count > 1 {
+            self.open_qty_dialog(PendingMove::Withdraw { index }, count, &item.name);
+            Vec::new()
+        } else {
+            vec![GameEvent::RequestMoveItemStoreToBody { index, count: 1 }]
+        }
     }
 }
 
@@ -647,51 +692,5 @@ mod tests {
             "submitting the dialog withdraws the entered count: {events:?}"
         );
         assert!(win.qty_dialog.is_none());
-    }
-}
-
-impl StorageWindow {
-    /// Deposit an inventory item (e.g. double-click while storage is open):
-    /// stacks open the quantity dialog, singles move immediately.
-    pub fn begin_deposit_body(&mut self, character: &Character, index: u16) -> Vec<GameEvent> {
-        let (count, name) = character
-            .inventory
-            .get_item(index)
-            .map(|i| (i.count, i.name.clone()))
-            .unwrap_or((0, String::new()));
-        if count <= 0 {
-            return Vec::new();
-        }
-        if count > 1 {
-            self.open_qty_dialog(PendingMove::DepositBody { index }, count, &name);
-            Vec::new()
-        } else {
-            vec![GameEvent::RequestMoveItemBodyToStore { index, count: 1 }]
-        }
-    }
-
-    /// Withdraw would create a new inventory slot but the player is already at
-    /// the 100-distinct-item cap: refuse client-side like the original game.
-    pub fn begin_withdraw(&mut self, character: &Character, index: u16) -> Vec<GameEvent> {
-        let Some(item) = character.storage.get_item(index) else {
-            return Vec::new();
-        };
-        let (item_id, count) = (item.item_id, item.count);
-        let creates_new_slot = !character
-            .inventory
-            .all_items()
-            .iter()
-            .any(|i| i.item_id == item_id && i.item_type.is_stackable());
-        if creates_new_slot && character.inventory.all_items().len() >= 100 {
-            return vec![GameEvent::ShowSystemMessage {
-                message: "Cannot withdraw: inventory is full.".to_string(),
-            }];
-        }
-        if count > 1 {
-            self.open_qty_dialog(PendingMove::Withdraw { index }, count, &item.name);
-            Vec::new()
-        } else {
-            vec![GameEvent::RequestMoveItemStoreToBody { index, count: 1 }]
-        }
     }
 }

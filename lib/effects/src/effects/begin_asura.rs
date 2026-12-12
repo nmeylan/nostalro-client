@@ -275,11 +275,10 @@ impl Effect for BeginAsuraEffect {
     fn update(&mut self, ctx: &EffectUpdateCtx) -> EffectStatus {
         let frames = ctx.delta * FRAMES_PER_SECOND;
         let mut alive = false;
-        if let Some(rings) = &mut self.rings {
-            if rings.update(ctx) == EffectStatus::Running {
+        if let Some(rings) = &mut self.rings
+            && rings.update(ctx) == EffectStatus::Running {
                 alive = true;
             }
-        }
         for g in &mut self.glyphs {
             g.update(frames);
             if !g.is_done() {

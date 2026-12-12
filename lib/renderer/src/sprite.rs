@@ -1003,7 +1003,7 @@ pub(crate) fn headgear_pose(
     len: usize,
 ) -> Option<(usize, usize)> {
     match head {
-        Some((head_idx, head_len)) if len > head_len && len % head_len == 0 => {
+        Some((head_idx, head_len)) if len > head_len && len.is_multiple_of(head_len) => {
             Some((action_idx, head_idx * (len / head_len)))
         }
         _ => match head_override {
@@ -1141,8 +1141,8 @@ pub fn build_composite_clips(
         depth: f32,
     ) -> Vec<ClipQuad> {
         let mut clips = Vec::new();
-        if let (Some(act), Some(tex)) = (act, tex) {
-            if let Some(hg_base) = act.actions.get(action_idx)
+        if let (Some(act), Some(tex)) = (act, tex)
+            && let Some(hg_base) = act.actions.get(action_idx)
                 && let Some((hg_action_idx, hg_motion_idx)) = headgear_pose(
                     action_idx,
                     head_layer,
@@ -1180,7 +1180,6 @@ pub fn build_composite_clips(
                     }
                 }
             }
-        }
         clips
     }
 
@@ -1228,8 +1227,8 @@ pub fn build_composite_clips(
     );
 
     let mut weapon = Vec::new();
-    if let (Some(weapon_act), Some(weapon_tex)) = (&entity.weapon_act, &entity.weapon_textures) {
-        if let Some(weapon_action) = weapon_act.actions.get(action_idx)
+    if let (Some(weapon_act), Some(weapon_tex)) = (&entity.weapon_act, &entity.weapon_textures)
+        && let Some(weapon_action) = weapon_act.actions.get(action_idx)
             && let Some(weapon_motion_idx) = part_motion_idx(weapon_action.motions.len())
         {
             let weapon_motion = &weapon_action.motions[weapon_motion_idx];
@@ -1247,13 +1246,11 @@ pub fn build_composite_clips(
                 }
             }
         }
-    }
 
     let mut weapon_trail = Vec::new();
     if let (Some(trail_act), Some(trail_tex)) =
         (&entity.weapon_trail_act, &entity.weapon_trail_textures)
-    {
-        if let Some(trail_action) = trail_act.actions.get(action_idx)
+        && let Some(trail_action) = trail_act.actions.get(action_idx)
             && let Some(trail_motion_idx) = part_motion_idx(trail_action.motions.len())
         {
             let trail_motion = &trail_action.motions[trail_motion_idx];
@@ -1271,11 +1268,10 @@ pub fn build_composite_clips(
                 }
             }
         }
-    }
 
     let mut shield = Vec::new();
-    if let (Some(shield_act), Some(shield_tex)) = (&entity.shield_act, &entity.shield_textures) {
-        if let Some(shield_action) = shield_act.actions.get(action_idx)
+    if let (Some(shield_act), Some(shield_tex)) = (&entity.shield_act, &entity.shield_textures)
+        && let Some(shield_action) = shield_act.actions.get(action_idx)
             && let Some(shield_motion_idx) = part_motion_idx(shield_action.motions.len())
         {
             let shield_motion = &shield_action.motions[shield_motion_idx];
@@ -1293,7 +1289,6 @@ pub fn build_composite_clips(
                 }
             }
         }
-    }
 
     Some(CompositeClips {
         body,

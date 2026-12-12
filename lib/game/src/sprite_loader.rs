@@ -500,7 +500,7 @@ pub fn load_player_sprite_data(
         let weapon = weapon_type.and_then(|wt| load_weapon_sprite(grf, job, sex, wt, weapon_look));
         let trail = weapon
             .as_ref()
-            .and_then(|_| weapon_type)
+            .and(weapon_type)
             .and_then(|wt| load_weapon_trail_sprite(grf, job, sex, wt, weapon_look));
         (weapon, trail)
     };

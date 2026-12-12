@@ -6,6 +6,7 @@ const MAX_TEXT_BYTES: usize = 512 * 1024;
 const MAX_BINARY_BYTES: usize = 4 * 1024 * 1024;
 const HEX_BYTES_PER_ROW: usize = 16;
 
+#[derive(Default)]
 pub struct BmpPreview {
     cached_file_idx: Option<usize>,
     texture: Option<egui::TextureHandle>,
@@ -13,16 +14,6 @@ pub struct BmpPreview {
     error: Option<String>,
 }
 
-impl Default for BmpPreview {
-    fn default() -> Self {
-        Self {
-            cached_file_idx: None,
-            texture: None,
-            dimensions: None,
-            error: None,
-        }
-    }
-}
 
 impl BmpPreview {
     pub fn update(
@@ -115,6 +106,7 @@ impl BmpPreview {
     }
 }
 
+#[derive(Default)]
 pub struct TextPreview {
     cached_file_idx: Option<usize>,
     content: String,
@@ -122,16 +114,6 @@ pub struct TextPreview {
     error: Option<String>,
 }
 
-impl Default for TextPreview {
-    fn default() -> Self {
-        Self {
-            cached_file_idx: None,
-            content: String::new(),
-            full_size: 0,
-            error: None,
-        }
-    }
-}
 
 impl TextPreview {
     fn load(&mut self, file_idx: usize, data: &[u8]) {
@@ -182,21 +164,13 @@ impl TextPreview {
     }
 }
 
+#[derive(Default)]
 pub struct BinaryPreview {
     cached_file_idx: Option<usize>,
     data: Vec<u8>,
     full_size: usize,
 }
 
-impl Default for BinaryPreview {
-    fn default() -> Self {
-        Self {
-            cached_file_idx: None,
-            data: Vec::new(),
-            full_size: 0,
-        }
-    }
-}
 
 impl BinaryPreview {
     fn load(&mut self, file_idx: usize, data: Vec<u8>) {

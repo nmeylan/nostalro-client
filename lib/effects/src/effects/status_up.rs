@@ -248,12 +248,12 @@ impl Effect for StatusUpEffect {
         self.age_frames += dt_frames;
 
         let current_frame = self.age_frames.floor() as i32;
-        if (self.age_frames as f32) <= PARENT_DURATION_FRAMES {
+        if self.age_frames <= PARENT_DURATION_FRAMES {
             let next_frame = self.last_spawn_frame + 1;
             for f in next_frame..=current_frame {
                 if f >= 0
                     && (f as f32) <= PARENT_DURATION_FRAMES
-                    && (f as u32) % SPAWN_PERIOD_FRAMES == 0
+                    && (f as u32).is_multiple_of(SPAWN_PERIOD_FRAMES)
                 {
                     self.spawn_particle();
                 }

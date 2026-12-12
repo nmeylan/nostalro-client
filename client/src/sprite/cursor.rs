@@ -68,14 +68,13 @@ impl App {
                 .iter()
                 .find(|e| e.id == id && e.kind == RenderEntryKind::Entity)?;
             (target, entry)
-        } else if let Some(id) = self.game.hover.hovered_floor_item_id {
+        } else {
+            let id = self.game.hover.hovered_floor_item_id?;
             if aid_potion_armed {
                 return None;
             }
             let entry = floor_item_render_list.iter().find(|e| e.id == id)?;
             (SnapTarget::FloorItem, entry)
-        } else {
-            return None;
         };
 
         if !self.config.snap.snaps_to(target, skill_armed) {

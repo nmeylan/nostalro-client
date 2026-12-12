@@ -339,7 +339,7 @@ impl Projectile {
                 self.heading_rad += OVERSHOOT_JITTER_RAD;
             }
         } else {
-            if self.params.spark.is_some() && self.flight_frame % SPARK_INTERVAL_FRAMES == 0 {
+            if self.params.spark.is_some() && self.flight_frame.is_multiple_of(SPARK_INTERVAL_FRAMES) {
                 self.sparks.push(Spark {
                     pos: self.pos,
                     spin_deg: (self.flight_frame.wrapping_mul(53) % 360) as f32,
@@ -691,11 +691,10 @@ mod tests {
         }
         assert!(max_d > 10.0, "shield flies outward");
         assert!(returned, "shield curves back toward the caster");
-        assert_eq!(
+        assert!(
             draws(&e)
                 .iter()
-                .all(|(_, t, _)| *t == "shield_boomerang.bmp" || t.is_empty()),
-            true
+                .all(|(_, t, _)| *t == "shield_boomerang.bmp" || t.is_empty())
         );
     }
 

@@ -20,7 +20,7 @@ pub struct EffectSpriteEntry {
 /// Effect sprite frames are uploaded with 4 bits of alpha.
 fn quantize_alpha(images: &mut [ragnarok_formats::spr::RgbaImageData]) {
     for img in images {
-        for px in img.data.chunks_exact_mut(4) {
+        for px in img.data.as_chunks_mut::<4>().0 {
             let q = px[3] >> 4;
             px[3] = (q << 4) | q;
         }
@@ -247,8 +247,8 @@ pub fn prepare_sprite_particle_records<'cache>(
                 continue;
             }
             scale_clip_vertices(&mut vertices, anchor, sprite_scale, [0.0, 0.0]);
-            if let Some(target) = aim_target {
-                if let Some((tx, ty)) =
+            if let Some(target) = aim_target
+                && let Some((tx, ty)) =
                     camera.world_to_screen(target[0], target[1], target[2], screen_w, screen_h)
                 {
                     let dx = tx - anchor[0];
@@ -256,7 +256,6 @@ pub fn prepare_sprite_particle_records<'cache>(
                     let angle = dy.atan2(dx) - std::f32::consts::FRAC_PI_2;
                     rotate_sprite_vertices(&mut vertices, anchor, angle);
                 }
-            }
             for v in &mut vertices {
                 v.color[0] *= color[0];
                 v.color[1] *= color[1];

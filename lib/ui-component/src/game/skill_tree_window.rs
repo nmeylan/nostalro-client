@@ -277,7 +277,7 @@ impl InGameWindow for SkillTreeWindow {
             let display_name = format_skill_display_name(&skill.skill, data.skill_name.as_ref());
             let name_x = icon_x + ICON_SIZE + 6.0;
             let name_y = row_y + 14.0;
-            ui.text(name_x, name_y, &display_name, tc);
+            ui.text(name_x, name_y, display_name, tc);
 
             let level_y = row_y + 28.0;
             let level_color = [tc[0] * 0.7, tc[1] * 0.7, tc[2] * 0.7, tc[3]];

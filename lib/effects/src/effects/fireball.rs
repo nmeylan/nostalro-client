@@ -251,7 +251,7 @@ mod tests {
         assert_eq!(draws(&e).len(), 0, "no particles before frame 20");
 
         step(&mut e, 2.0 / FRAMES_PER_SECOND);
-        assert!(draws(&e).len() >= 1, "at least 1 particle after frame 21");
+        assert!(!draws(&e).is_empty(), "at least 1 particle after frame 21");
 
         step(&mut e, 12.0 / FRAMES_PER_SECOND);
         assert_eq!(e.next_spawn_index, 4, "all 4 spawned by frame 33");

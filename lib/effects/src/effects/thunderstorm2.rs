@@ -225,11 +225,10 @@ mod tests {
         let mut seen = Vec::new();
         for _ in 0..MIDDLE_TEXTURES.len() {
             for p in draws(&e) {
-                if let EffectPrimitiveDraw::BillboardFlash { texture, .. } = p {
-                    if MIDDLE_TEXTURES.contains(&texture) {
+                if let EffectPrimitiveDraw::BillboardFlash { texture, .. } = p
+                    && MIDDLE_TEXTURES.contains(&texture) {
                         seen.push(texture);
                     }
-                }
             }
             // Jump to the bright window of the next strike.
             step(&mut e, STRIKE_PERIOD_FRAMES / FRAMES_PER_SECOND);

@@ -243,7 +243,7 @@ fn main() {
     println!("\nwriting {} entries to {}", keep.len(), out.display());
     let total_entries = keep.len();
     let mut report_progress = |written: usize| {
-        if written % 5000 == 0 || written == total_entries {
+        if written.is_multiple_of(5000) || written == total_entries {
             println!(
                 "  {written}/{total_entries} ({:.0}%)",
                 100.0 * written as f64 / total_entries.max(1) as f64

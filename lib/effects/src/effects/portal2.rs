@@ -461,7 +461,7 @@ mod tests {
         assert_eq!(h10.len(), 3, "expected 3 PP_HEAL slots at frame 10");
         for &(bot, _top, h) in &h10 {
             assert!(h > 0.0 && h < HEAL_MAX_HEIGHT, "height {h} mid-ramp");
-            assert!(matches!(bot as i32, 4 | 3 | 2));
+            assert!(matches!(bot as i32, 2..=4));
         }
         step_frames(&mut e, 81);
         let h91 = heal_draws(&draws(&e), PORTAL2.heal_texture);

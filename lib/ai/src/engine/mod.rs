@@ -399,11 +399,10 @@ impl CompanionAi {
         let rmsg = self.res_msg.take();
         match msg {
             None => {
-                if let Some(rmsg) = rmsg {
-                    if self.res_cmd_list.len() < RESERVED_QUEUE_CAP {
+                if let Some(rmsg) = rmsg
+                    && self.res_cmd_list.len() < RESERVED_QUEUE_CAP {
                         self.res_cmd_list.push_back(rmsg);
                     }
-                }
             }
             Some(cmd) => {
                 self.res_cmd_list.clear();
@@ -679,13 +678,12 @@ impl CompanionAi {
         if self.chase_blocked(ctx, self.enemy) {
             return;
         }
-        if let Some((ex, ey)) = self.actor_pos(ctx, self.enemy) {
-            if self.dest_x != ex || self.dest_y != ey {
+        if let Some((ex, ey)) = self.actor_pos(ctx, self.enemy)
+            && (self.dest_x != ex || self.dest_y != ey) {
                 self.dest_x = ex;
                 self.dest_y = ey;
                 self.emit_move(ex, ey, ctx, out);
             }
-        }
     }
 
     fn on_tank_chase(&mut self, ctx: &AiContext, out: &mut Vec<AiIntent>) {
@@ -710,13 +708,12 @@ impl CompanionAi {
             return;
         }
         self.chase_giveup += 1;
-        if !self.chase_blocked(ctx, self.enemy) {
-            if let Some((ex, ey)) = self.actor_pos(ctx, self.enemy) {
+        if !self.chase_blocked(ctx, self.enemy)
+            && let Some((ex, ey)) = self.actor_pos(ctx, self.enemy) {
                 self.dest_x = ex;
                 self.dest_y = ey;
                 self.emit_move(ex, ey, ctx, out);
             }
-        }
     }
 
     fn on_tank(&mut self, ctx: &AiContext, out: &mut Vec<AiIntent>) {
@@ -924,11 +921,10 @@ impl CompanionAi {
             }
         };
 
-        if let Some((cd_id, until)) = self.skill_cooldown {
-            if cd_id == skill_id && self.clock_ms < until {
+        if let Some((cd_id, until)) = self.skill_cooldown
+            && cd_id == skill_id && self.clock_ms < until {
                 return None;
             }
-        }
         if known.range < self.distance_to(ctx, self.enemy) {
             return None;
         }
@@ -1023,11 +1019,10 @@ impl CompanionAi {
         let Some(known) = ctx.skills.iter().find(|s| s.id == skill_id && s.level > 0) else {
             return false;
         };
-        if let Some((cd_id, until)) = self.skill_cooldown {
-            if cd_id == skill_id && self.clock_ms < until {
+        if let Some((cd_id, until)) = self.skill_cooldown
+            && cd_id == skill_id && self.clock_ms < until {
                 return false;
             }
-        }
         if (ctx.my_sp as i32) < known.sp_cost as i32 {
             return false;
         }
@@ -2130,11 +2125,10 @@ mod tests {
         for _ in 0..6 {
             let out = one_step(&mut ai, &c);
             for it in &out {
-                if let AiIntent::SkillObject { target_gid, .. } = it {
-                    if *target_gid == ME {
+                if let AiIntent::SkillObject { target_gid, .. } = it
+                    && *target_gid == ME {
                         fired += 1;
                     }
-                }
                 // Must never melee itself.
                 assert!(!matches!(it, AiIntent::Attack { target_gid } if *target_gid == ME));
             }

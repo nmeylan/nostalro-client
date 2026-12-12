@@ -257,11 +257,10 @@ impl Effect for SuperAngelEffect {
             self.ring_spawned = true;
             self.ring = Some(SlashEffect::new(self.anchor, SUPERANGEL_RING));
         }
-        if let Some(ring) = &mut self.ring {
-            if ring.update(ctx) == EffectStatus::Dead {
+        if let Some(ring) = &mut self.ring
+            && ring.update(ctx) == EffectStatus::Dead {
                 self.ring = None;
             }
-        }
         if self.age_frames >= TOTAL_FRAMES {
             EffectStatus::Dead
         } else {

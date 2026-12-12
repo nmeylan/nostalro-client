@@ -370,7 +370,7 @@ mod tests {
         step(&mut s, 2.45);
         let count = draws(&s).len();
         assert!(
-            count >= 6 && count <= 8,
+            (6..=8).contains(&count),
             "expected 6-8 spikes alive at peak, got {count}"
         );
     }

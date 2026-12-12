@@ -42,7 +42,7 @@ impl CardIllustrationTable {
 
     pub fn illustration_path(&self, card_id: u16) -> Option<String> {
         self.get(card_id)
-            .map(|name| ragnarok_resources::ui::cardbmp::named(name))
+            .map(ragnarok_resources::ui::cardbmp::named)
     }
 }
 

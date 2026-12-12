@@ -223,7 +223,7 @@ mod tests {
             "expected breathing radius to differ; r_a={r_a}, r_b={r_b}"
         );
         for r in [r_a, r_b] {
-            assert!(r >= 9.6 - 1e-3 && r <= 12.0 + 1e-3, "r out of band: {r}");
+            assert!((9.6 - 1e-3..=12.0 + 1e-3).contains(&r), "r out of band: {r}");
         }
     }
 

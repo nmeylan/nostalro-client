@@ -240,7 +240,7 @@ impl Effect for OrbitEffect {
             for f in next_frame..=current_frame {
                 if f >= 0
                     && f as f32 <= self.params.parent_duration_frames
-                    && (f as u32) % self.params.spawn_period_frames == 0
+                    && (f as u32).is_multiple_of(self.params.spawn_period_frames)
                 {
                     self.spawn_pair(f);
                 }

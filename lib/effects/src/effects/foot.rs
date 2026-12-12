@@ -169,7 +169,7 @@ mod tests {
                 center: *center,
                 size: *size,
                 alpha: color[3],
-                texture: *texture,
+                texture: texture,
                 plane: *plane,
             },
             _ => panic!("expected a Texture3D ground decal"),

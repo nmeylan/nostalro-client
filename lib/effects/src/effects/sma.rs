@@ -252,7 +252,7 @@ impl SmaEffect {
         let emitting = self.frame < EMIT_FRAMES;
         match self.kind {
             SmaKind::Bands => {
-                if emitting && self.frame % BAND_EMIT_PERIOD == 0 {
+                if emitting && self.frame.is_multiple_of(BAND_EMIT_PERIOD) {
                     let tight = (self.frame / BAND_EMIT_PERIOD) % 2 == 1;
                     self.bands
                         .push(Sma2Band::new(self.emitter, tight, BAND_DURATION_FRAMES));

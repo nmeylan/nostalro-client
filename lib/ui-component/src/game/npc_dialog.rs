@@ -266,8 +266,8 @@ impl InGameWindow for NpcDialog {
                 }
             }
             NpcDialogState::WaitingForNumberInput => {}
-            NpcDialogState::WaitingForStringInput => {
-                if ui.ctx.key_enter {
+            NpcDialogState::WaitingForStringInput
+                if ui.ctx.key_enter => {
                     let text = self.string_input.text.clone();
                     events.push(GameEvent::RequestNpcInputString {
                         npc_id: self.dialog.npc_id,
@@ -278,7 +278,6 @@ impl InGameWindow for NpcDialog {
                     self.dialog.close();
                     return events;
                 }
-            }
             _ => {}
         }
 
@@ -545,7 +544,7 @@ impl NpcDialog {
                 });
             }
 
-            let label = format!("{}. {}", idx + 1, &self.dialog.menu_items[idx]);
+            let label = format!("{}. {}", idx + 1, self.dialog.menu_items[idx]);
             ui.colored_text(
                 dx + padding + (4.0),
                 item_y + ui.atlas.line_height - (4.0),

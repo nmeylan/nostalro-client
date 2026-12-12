@@ -11,7 +11,9 @@ use crate::consts::{
 /// single cast at level `-N`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(from = "i32", into = "i32")]
+#[derive(Default)]
 pub enum SkillUse {
+    #[default]
     Never,
     Always,
     Times(u8),
@@ -40,11 +42,6 @@ impl From<SkillUse> for i32 {
     }
 }
 
-impl Default for SkillUse {
-    fn default() -> Self {
-        SkillUse::Never
-    }
-}
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Tactic {

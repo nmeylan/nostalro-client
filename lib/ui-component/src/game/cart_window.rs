@@ -356,8 +356,8 @@ impl InGameWindow for CartWindow {
                         events.push(GameEvent::RequestMoveItemBodyToCart { index, count: 1 });
                     }
                 }
-            } else if source_id == super::storage_window::STORAGE_WINDOW_ID {
-                if let Some(it) = character.storage.get_item(index) {
+            } else if source_id == super::storage_window::STORAGE_WINDOW_ID
+                && let Some(it) = character.storage.get_item(index) {
                     let count = it.count;
                     if count > 1 {
                         self.open_qty_dialog(PendingCartMove::FromStore { index }, count, &it.name);
@@ -365,7 +365,6 @@ impl InGameWindow for CartWindow {
                         events.push(GameEvent::RequestMoveItemStoreToCart { index, count: 1 });
                     }
                 }
-            }
         }
 
         if total_rows > GRID_ROWS {

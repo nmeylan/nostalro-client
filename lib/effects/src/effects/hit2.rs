@@ -268,8 +268,8 @@ mod tests {
                 _ => None,
             })
             .collect();
-        assert!(textures.iter().any(|t| *t == LENS1));
-        assert!(textures.iter().any(|t| *t == LENS2));
+        assert!(textures.contains(&LENS1));
+        assert!(textures.contains(&LENS2));
         let n1 = textures.iter().filter(|t| **t == LENS1).count();
         let n2 = textures.iter().filter(|t| **t == LENS2).count();
         assert_eq!(n1, PETAL_COUNT / 2);

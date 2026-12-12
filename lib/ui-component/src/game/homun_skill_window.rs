@@ -171,7 +171,7 @@ impl HomunSkillWindow {
 
             let name_x = icon_x + ICON_SIZE + 8.0;
             let display_name = format_skill_display_name(&skill.skill, data.skill_name.as_ref());
-            ui.text(name_x, row_y + 14.0, &display_name, tc);
+            ui.text(name_x, row_y + 14.0, display_name, tc);
             ui.text(name_x, row_y + 28.0, &format!("Lv : {}", skill.level), tc);
 
             let mut sp_right = x + WIN_W - PAD;
