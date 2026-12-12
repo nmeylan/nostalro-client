@@ -737,7 +737,7 @@ mod tests {
 
     #[test]
     fn load_nonexistent_returns_default() {
-        let config = Config::load_or_default("/tmp/nonexistent_ragnarok_config.json");
+        Config::load_or_default("/tmp/nonexistent_ragnarok_config.json");
     }
 
     #[test]

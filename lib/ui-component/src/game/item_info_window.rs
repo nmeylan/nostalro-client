@@ -24,7 +24,6 @@ const CARD_INFO_CLOSE_ID: WidgetId = WidgetId(1011);
 const CARD_INFO_SCROLL_UP_ID: WidgetId = WidgetId(1012);
 const CARD_INFO_SCROLL_DOWN_ID: WidgetId = WidgetId(1013);
 const CARD_INFO_SCROLL_THUMB_ID: WidgetId = WidgetId(1014);
-const VIEW_BTN_ID: WidgetId = WidgetId(1015);
 const CARD_INFO_VIEW_BTN_ID: WidgetId = WidgetId(1016);
 const READ_BTN_ID: WidgetId = WidgetId(1017);
 const CARD_ILLUST_WINDOW_ID: WidgetId = WidgetId(1020);

@@ -323,10 +323,6 @@ pub fn image_format(name: &str) -> Option<image::ImageFormat> {
     }
 }
 
-pub fn is_previewable(name: &str) -> bool {
-    image_format(name).is_some()
-}
-
 /// A `.spr` is animatable when its sibling `.act` also exists in the archive.
 pub fn is_sprite_previewable(name: &str, archive: &GrfArchive) -> bool {
     let lower = name.to_lowercase();
@@ -374,24 +370,6 @@ pub fn is_animated_previewable(name: &str, archive: &GrfArchive) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn is_previewable_bmp_extensions() {
-        assert!(is_previewable("texture.bmp"));
-        assert!(is_previewable("data/texture/SKY.BMP"));
-        assert!(is_previewable("ground.Bmp"));
-        assert!(!is_previewable("model.rsm"));
-        assert!(!is_previewable("script.txt"));
-        assert!(!is_previewable("bmp"));
-    }
-
-    #[test]
-    fn is_previewable_tga_extensions() {
-        assert!(is_previewable("ring_blue.tga"));
-        assert!(is_previewable("effect/ICE.TGA"));
-        assert!(is_previewable("sprite.Tga"));
-        assert!(!is_previewable("tga"));
-    }
 
     #[test]
     fn is_audio_previewable_extensions() {

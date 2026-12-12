@@ -1520,7 +1520,7 @@ mod tests {
     }
 
     #[test]
-    fn actor_swap_specials_render_on__position() {
+    fn actor_swap_specials_render_on_position() {
         use EffectId as E;
         use SkillEnum as S;
 

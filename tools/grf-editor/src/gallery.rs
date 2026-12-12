@@ -207,7 +207,7 @@ fn cell_ui(
                 painter.rect_stroke(
                     rect,
                     2.0,
-                    egui::Stroke::new(2.0, egui::Color32::from_rgb(90, 150, 220)),
+                    egui::Stroke::new(2.0_f32, egui::Color32::from_rgb(90, 150, 220)),
                     egui::StrokeKind::Inside,
                 );
             }

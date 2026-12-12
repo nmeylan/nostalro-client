@@ -1040,7 +1040,7 @@ mod tests {
             100.0 + input_h - output_h + TITLE_H + CONTAINER_PAD_Y + ICON_SIZE / 2.0,
         );
         let list_row = (150.0, 100.0 + TITLE_H + CONTAINER_PAD_Y + ICON_SIZE / 2.0);
-        let mut drag_basket_to_list = |state: &mut StateCache, shop_ui: &mut NpcShop| {
+        let drag_basket_to_list = |state: &mut StateCache, shop_ui: &mut NpcShop| {
             frame(state, shop_ui, basket_row.0, basket_row.1, false);
             {
                 let mut character = Character::new();

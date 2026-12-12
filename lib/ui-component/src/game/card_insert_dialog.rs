@@ -9,7 +9,6 @@ use ragnarok_ui::draw::{self, DrawCall, TextureRef};
 use ragnarok_ui::frame::{ButtonTextures, UiFrame, WidgetId};
 use ragnarok_ui::rect::Rect;
 
-const OVERLAY_ID: WidgetId = WidgetId(1100);
 pub const CARD_INSERT_WINDOW_ID: WidgetId = WidgetId(1101);
 const OK_BTN_ID: WidgetId = WidgetId(1102);
 const CANCEL_BTN_ID: WidgetId = WidgetId(1103);

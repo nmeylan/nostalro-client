@@ -40,7 +40,6 @@ const MINI_OFF_TEX: &str = ragnarok_resources::ui::basic::SYS_MINI_OFF;
 const MINI_ON_TEX: &str = ragnarok_resources::ui::basic::SYS_MINI_ON;
 
 struct EquipSlot {
-    label: &'static str,
     location: EquipmentLocation,
     col: u8, // 0=left, 1=right, 2=center
     row: u8,
@@ -48,67 +47,56 @@ struct EquipSlot {
 
 const EQUIP_SLOTS: &[EquipSlot] = &[
     EquipSlot {
-        label: "Head Top",
         location: EquipmentLocation::HeadTop,
         col: 0,
         row: 0,
     },
     EquipSlot {
-        label: "Head Low",
         location: EquipmentLocation::HeadLow,
         col: 0,
         row: 1,
     },
     EquipSlot {
-        label: "Weapon",
         location: EquipmentLocation::HandRight,
         col: 0,
         row: 2,
     },
     EquipSlot {
-        label: "Garment",
         location: EquipmentLocation::Garment,
         col: 0,
         row: 3,
     },
     EquipSlot {
-        label: "Accessory",
         location: EquipmentLocation::AccessoryLeft,
         col: 0,
         row: 4,
     },
     EquipSlot {
-        label: "Head Mid",
         location: EquipmentLocation::HeadMid,
         col: 1,
         row: 0,
     },
     EquipSlot {
-        label: "Armor",
         location: EquipmentLocation::Armor,
         col: 1,
         row: 1,
     },
     EquipSlot {
-        label: "Shield",
         location: EquipmentLocation::HandLeft,
         col: 1,
         row: 2,
     },
     EquipSlot {
-        label: "Shoes",
         location: EquipmentLocation::Shoes,
         col: 1,
         row: 3,
     },
     EquipSlot {
-        label: "Accessory",
         location: EquipmentLocation::AccessoryRight,
         col: 1,
         row: 4,
     },
     EquipSlot {
-        label: "Ammo",
         location: EquipmentLocation::Ammo,
         col: 2,
         row: 0,

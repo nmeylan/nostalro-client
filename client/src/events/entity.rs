@@ -368,8 +368,8 @@ impl App {
                     self.effect_queue.spawn_at(effect, pos);
                 }
                 self.despawn_entity_effects(gid);
-                let r1 = self.game.world.entities.remove(gid).is_some();
-                let r2 = self.game.sprite_caches.sprites.remove(&gid).is_some();
+                self.game.world.entities.remove(gid);
+                self.game.sprite_caches.sprites.remove(&gid);
                 self.remove_gr2_model(gid);
             }
         }
@@ -1862,7 +1862,6 @@ impl App {
     pub(super) fn handle_skill_unit_entered(
         &mut self,
         aid: u32,
-        creator_aid: u32,
         x: i16,
         y: i16,
         unit_id: u8,
@@ -2067,7 +2066,6 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use ragnarok_ui_component::game::levelup_notification_window::LevelUpClick::Job;
 
     #[test]
     fn weather_ids_dedup_but_fireworks_throw_stays_one_shot() {

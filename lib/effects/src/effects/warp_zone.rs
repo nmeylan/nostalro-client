@@ -606,13 +606,6 @@ mod tests {
         assert_eq!(count_sparkles(&draws(&burst)), 0);
     }
 
-    fn funnel_rings(prims: &[EffectPrimitiveDraw]) -> Vec<&EffectPrimitiveDraw> {
-        prims
-            .iter()
-            .filter(|p| matches!(p, EffectPrimitiveDraw::Frustum { .. }))
-            .collect()
-    }
-
     #[test]
     fn burst_inner_ring_is_untinted_and_lifts_off_floor() {
         let mut burst = WarpZoneEffect::new([0.0; 3], PARAMS_BURST);

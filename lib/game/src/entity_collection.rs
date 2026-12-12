@@ -5,7 +5,6 @@ use crate::movement::direction_from_positions;
 use crate::skill_action::skill_pose;
 use models::enums::skill_enums::SkillEnum;
 use std::collections::HashMap;
-use std::ops::Index;
 
 /// How long a caster stays in its skill motion for a ground-placed skill.
 pub const GROUND_SKILL_EXEC_SECS: f32 = 0.6;

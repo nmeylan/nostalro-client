@@ -20,8 +20,6 @@ const DEL_BTN_ID: WidgetId = WidgetId(2903);
 const RENAME_INPUT_ID: WidgetId = WidgetId(2905);
 const RENAME_BTN_ID: WidgetId = WidgetId(2906);
 const SKILL_BTN_ID: WidgetId = WidgetId(2907);
-const REST_BTN_ID: WidgetId = WidgetId(2908);
-const AI_BTN_ID: WidgetId = WidgetId(2909);
 
 const BG_TEX: &str = ragnarok_resources::ui::basic::HOMUNINFO_BG;
 const CLOSE_OFF_TEX: &str = ragnarok_resources::ui::basic::SYS_CLOSE_OFF;

@@ -77,7 +77,6 @@ impl EffectDispatcher {
         let mut spans: Vec<Span<'tex>> = Vec::with_capacity(total_active);
 
         struct VtxRange {
-            vertex_offset: u32,
             index_start: u32,
             index_count: u32,
         }
@@ -88,7 +87,6 @@ impl EffectDispatcher {
             all_verts.extend_from_slice(&r.vertices);
             all_indices.extend(r.indices.iter().map(|i| i + vertex_offset));
             ranges.push(VtxRange {
-                vertex_offset,
                 index_start,
                 index_count: r.indices.len() as u32,
             });

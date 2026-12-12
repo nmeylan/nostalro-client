@@ -992,13 +992,8 @@ impl App {
                 GameEvent::Recovery { var_id, amount } => {
                     self.handle_recovery(var_id, amount);
                 }
-                GameEvent::ExpGained {
-                    aid,
-                    amount,
-                    is_base,
-                    is_quest,
-                } => {
-                    self.handle_exp_gained(aid, amount, is_base, is_quest);
+                GameEvent::ExpGained { amount, is_base, .. } => {
+                    self.handle_exp_gained(amount, is_base);
                 }
                 GameEvent::StatusChanged {
                     status_type,
@@ -1175,13 +1170,13 @@ impl App {
                 }
                 GameEvent::SkillUnitEntered {
                     aid,
-                    creator_aid,
                     x,
                     y,
                     unit_id,
                     is_visible,
+                    ..
                 } => {
-                    self.handle_skill_unit_entered(aid, creator_aid, x, y, unit_id, is_visible);
+                    self.handle_skill_unit_entered(aid, x, y, unit_id, is_visible);
                 }
                 GameEvent::GraffitiEntered {
                     aid,

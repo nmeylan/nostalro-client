@@ -2,7 +2,6 @@
 
 use crate::draw::{BlendKind, EffectDrawList, EffectPrimitiveDraw, EffectStatus};
 use crate::effect_trait::{Effect, EffectRenderCtx, EffectUpdateCtx};
-use crate::spec::Attach;
 
 const FRAMES_PER_SECOND: f32 = 60.0;
 const GROUND_Y_OFFSET: f32 = -2.0;

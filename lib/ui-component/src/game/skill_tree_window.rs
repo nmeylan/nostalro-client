@@ -16,7 +16,6 @@ use ragnarok_game::data_table::skill_name_table::format_skill_display_name;
 
 pub const SKILL_WINDOW_ID: WidgetId = WidgetId(1200);
 const SKILL_CLOSE_BTN_ID: WidgetId = WidgetId(1201);
-const SKILL_USE_BTN_ID: WidgetId = WidgetId(1202);
 const SKILL_SCROLL_UP_ID: WidgetId = WidgetId(1203);
 const SKILL_SCROLL_DOWN_ID: WidgetId = WidgetId(1204);
 const SKILL_SCROLL_THUMB_ID: WidgetId = WidgetId(1205);

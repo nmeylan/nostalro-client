@@ -4,7 +4,6 @@
 static GLOBAL: std::alloc::System = std::alloc::System;
 
 use models::enums::EnumWithNumberValue;
-use models::enums::EnumWithStringValue;
 use models::enums::effect_id::EffectId;
 use ragnarok_game::effect::spec::EffectAnchor;
 use ragnarok_game::effect::{
