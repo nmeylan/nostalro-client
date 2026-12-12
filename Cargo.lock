@@ -3001,7 +3001,6 @@ checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
 name = "ragnarok-ai"
 version = "0.1.0"
 dependencies = [
- "models",
  "serde",
  "serde_json",
  "tracing",
@@ -3045,7 +3044,6 @@ name = "ragnarok-effects"
 version = "0.1.0"
 dependencies = [
  "models",
- "ragnarok-profiling",
  "ragnarok-resources",
  "tracing",
 ]
@@ -3340,7 +3338,6 @@ version = "0.1.0"
 dependencies = [
  "glam",
  "ragnarok-formats",
- "ragnarok-game",
  "ragnarok-renderer",
  "ragnarok-ui",
 ]

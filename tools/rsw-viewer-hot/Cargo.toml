@@ -11,5 +11,4 @@ crate-type = ["cdylib"]
 ragnarok-formats = { workspace = true }
 ragnarok-renderer = { workspace = true }
 ragnarok-ui = { workspace = true }
-ragnarok-game = { workspace = true }
 glam = { workspace = true }

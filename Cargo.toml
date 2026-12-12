@@ -32,7 +32,6 @@ tracing = "0.1.41"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "env-filter"] }
 # Needed by server's packets crate (workspace = true)
 byteorder = "1.5.0"
-json-flat-parser = "0.1.0"
 flate2 = "1.1"
 encoding_rs = "0.8"
 

@@ -8,4 +8,3 @@ rust-version.workspace = true
 models = { workspace = true }
 ragnarok-resources = { workspace = true }
 tracing = { workspace = true }
-ragnarok-profiling = { workspace = true }
