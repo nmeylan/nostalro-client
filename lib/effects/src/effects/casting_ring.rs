@@ -295,11 +295,13 @@ mod tests {
         assert!(green[1] > green[0] && green[1] > green[2], "green column");
 
         assert_eq!(GREEN995.texture, "ring_white.tga");
-        assert!(
-            GREEN995.color_rgb[1] > GREEN995.color_rgb[0]
-                && GREEN995.color_rgb[1] > GREEN995.color_rgb[2],
-            "green-dominant tint"
-        );
+        const {
+            assert!(
+                GREEN995.color_rgb[1] > GREEN995.color_rgb[0]
+                    && GREEN995.color_rgb[1] > GREEN995.color_rgb[2],
+                "green-dominant tint"
+            )
+        };
 
         let mut eff = make_effect(
             EffectId::Green995,

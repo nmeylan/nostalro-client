@@ -348,12 +348,7 @@ impl HitEffect {
             state.speed += params.speed_accel * dt_frames;
             state.height_speed += params.height_accel * dt_frames;
             state.height_size += state.height_speed * dt_frames;
-            if state.height_size > 100.0 {
-                state.height_size = 100.0;
-            }
-            if state.height_size < 0.0 {
-                state.height_size = 0.0;
-            }
+            state.height_size = state.height_size.clamp(0.0, 100.0);
             let step = state.speed * dt_frames;
             state.position_offset[0] += heading[0] * step;
             state.position_offset[1] += heading[1] * step;

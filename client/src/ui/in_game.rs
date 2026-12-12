@@ -303,7 +303,6 @@ pub fn build_in_game_ui(
         |e| matches!(e, GameEvent::RequestCardInsert { .. }),
     );
 
-    drop(ctx);
     update_broadcast_overlays(game, ui);
 
     if ui.hovered_window().is_some() {

@@ -1831,18 +1831,17 @@ impl ApplicationHandler for App {
                     }
                     return;
                 }
-                if let Key::Character(c) = event.logical_key.as_ref() {
-                    if let Some(n) = c.chars().next()
-                        && n.is_ascii_digit()
-                    {
-                        let count = (n as u8 - b'0').clamp(1, 5);
-                        self.demo_hit_count = count;
-                        eprintln!("[viewer] demo hit_count = {count}");
-                        if let Some(hot) = &self.hot_lib {
-                            hot.on_action(ACTION_RESPAWN);
-                        }
-                        return;
+                if let Key::Character(c) = event.logical_key.as_ref()
+                    && let Some(n) = c.chars().next()
+                    && n.is_ascii_digit()
+                {
+                    let count = (n as u8 - b'0').clamp(1, 5);
+                    self.demo_hit_count = count;
+                    eprintln!("[viewer] demo hit_count = {count}");
+                    if let Some(hot) = &self.hot_lib {
+                        hot.on_action(ACTION_RESPAWN);
                     }
+                    return;
                 }
                 let action = match event.logical_key.as_ref() {
                     Key::Named(NamedKey::Space) => Some(ACTION_TOGGLE_PAUSE),
@@ -1887,13 +1886,13 @@ impl ApplicationHandler for App {
                 let pressed = state == ElementState::Pressed;
                 match button {
                     winit::event::MouseButton::Left => {
-                        if pressed && self.placing_target {
-                            if let Some(world_pos) = self.try_pick_world_position() {
-                                self.trail_target_override = Some(world_pos);
-                                self.placing_target = false;
-                                if let Some(hot) = &self.hot_lib {
-                                    hot.on_action(ACTION_RESPAWN);
-                                }
+                        if pressed && self.placing_target
+                            && let Some(world_pos) = self.try_pick_world_position()
+                        {
+                            self.trail_target_override = Some(world_pos);
+                            self.placing_target = false;
+                            if let Some(hot) = &self.hot_lib {
+                                hot.on_action(ACTION_RESPAWN);
                             }
                         }
                     }

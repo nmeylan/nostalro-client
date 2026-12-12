@@ -74,6 +74,10 @@ impl AccessoryTable {
         self.entries.len()
     }
 
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+
     pub fn sorted_entries(&self) -> Vec<(u16, &str)> {
         let mut entries: Vec<_> = self
             .entries

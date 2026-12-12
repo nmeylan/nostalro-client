@@ -56,10 +56,7 @@ pub struct Args {
 fn build_effect_list() -> Vec<EffectId> {
     (0..=2027usize)
         .filter_map(|v| EffectId::try_from_value(v).ok())
-        .filter(|id| match effect_spec(*id) {
-            Some(EffectSpec::Noop) | None => false,
-            _ => true,
-        })
+        .filter(|id| !matches!(effect_spec(*id), Some(EffectSpec::Noop) | None))
         .collect()
 }
 
@@ -711,10 +708,10 @@ impl App {
                 .map_or(0.0, |g| g.get_height(cx as f32 + 0.5, cy as f32 + 0.5));
         }
         let Some((cx, cy)) = hit_cell else { return };
-        if let Some(gat) = map.gat.as_ref() {
-            if !gat.is_walkable(cx, cy) {
-                return;
-            }
+        if let Some(gat) = map.gat.as_ref()
+            && !gat.is_walkable(cx, cy)
+        {
+            return;
         }
 
         self.character_cell = (cx as f32, cy as f32);
@@ -724,10 +721,10 @@ impl App {
         }
         // Respawn the current effect at the new position so the user sees
         // it follow the body instead of staying behind on the old cell.
-        if let Some(id) = self.current_effect_id {
-            if !self.effect_holder.is_empty() {
-                self.spawn_effect_on_character(id);
-            }
+        if let Some(id) = self.current_effect_id
+            && !self.effect_holder.is_empty()
+        {
+            self.spawn_effect_on_character(id);
         }
     }
 

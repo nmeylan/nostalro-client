@@ -396,10 +396,10 @@ impl ApplicationHandler for App {
                                 scene.set_action(n);
                             }
                             self.update_title();
-                        } else if ch == "r" || ch == "R" {
-                            if let Some(scene) = &mut self.scene {
-                                scene.frame_camera();
-                            }
+                        } else if (ch == "r" || ch == "R")
+                            && let Some(scene) = &mut self.scene
+                        {
+                            scene.frame_camera();
                         }
                     }
                     _ => {}

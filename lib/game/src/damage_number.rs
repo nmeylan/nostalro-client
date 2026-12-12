@@ -370,8 +370,7 @@ pub fn digit_pitch_scale(screen_w: f32, screen_h: f32) -> f32 {
     }
     ((screen_w * SCREEN_X_FACTOR_PER_PIXEL) / (screen_h * AVG_PIXEL_RATIO_PER_PIXEL))
         // Setting min and max otherwise on high resolution spacing is too important and on very low, digit are render over each other
-        .min(1.3)
-        .max(0.9)
+        .clamp(0.9, 1.3)
 }
 
 /// Pixels per world unit implied by a sprite scale, since `sprite_scale` is

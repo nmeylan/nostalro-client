@@ -6,14 +6,14 @@ const DES_BLOCK_LEN: usize = 8;
 
 pub fn nibble_swap(data: &mut [u8]) {
     for b in data.iter_mut() {
-        *b = (*b >> 4) | (*b << 4);
+        *b = b.rotate_left(4);
     }
 }
 
 pub fn decrypt_filename(data: &mut [u8]) {
     nibble_swap(data);
-    for block in data.chunks_exact_mut(DES_BLOCK_LEN) {
-        let mut val = u64::from_be_bytes(block.try_into().unwrap());
+    for block in data.as_chunks_mut::<DES_BLOCK_LEN>().0 {
+        let mut val = u64::from_be_bytes(*block);
         val = des_decrypt_block(val);
         block.copy_from_slice(&val.to_be_bytes());
     }
@@ -57,7 +57,9 @@ fn apply_decryption(data: &mut [u8], header_only: bool, cycle: usize) {
     let mut non_des_count: usize = 0;
 
     for (block_idx, block) in data[..aligned_len]
-        .chunks_exact_mut(DES_BLOCK_LEN)
+        .as_chunks_mut::<DES_BLOCK_LEN>()
+        .0
+        .iter_mut()
         .enumerate()
     {
         process_block(block, block_idx, header_only, cycle, &mut non_des_count);
@@ -85,7 +87,7 @@ fn process_block(
     non_des_count: &mut usize,
 ) {
     let is_header = block_idx < ENCRYPTED_HEADER_LEN;
-    let is_cycle_hit = !header_only && cycle > 0 && block_idx % cycle == 0;
+    let is_cycle_hit = !header_only && cycle > 0 && block_idx.is_multiple_of(cycle);
 
     if is_header || is_cycle_hit {
         let mut val = u64::from_be_bytes(block.try_into().unwrap());

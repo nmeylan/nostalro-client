@@ -88,9 +88,9 @@ pub fn collect(
             || alternates.contains(&path)
             || path.starts_with("data/texture/유저인터페이스/illust/")
         {
-            probe!(path.to_string(), Origin::Registry);
+            probe!(path, Origin::Registry);
         } else {
-            need!(path.to_string(), Origin::Registry);
+            need!(path, Origin::Registry);
         }
     }
 
@@ -99,10 +99,10 @@ pub fn collect(
         need!(path, Origin::Table("effect texture table"));
     }
     for path in ragnarok_effects::effect_spr_paths() {
-        need!(path.to_string(), Origin::Table("effect sprite table"));
+        need!(path, Origin::Table("effect sprite table"));
     }
     for path in ragnarok_effects::custom_effect_sprite_paths() {
-        need!(path.to_string(), Origin::Table("effect sprite table"));
+        need!(path, Origin::Table("effect sprite table"));
     }
     for id in 0..u16::MAX as usize {
         let Ok(effect) = models::enums::effect_id::EffectId::try_from_value(id) else {

@@ -264,12 +264,11 @@ impl RswModel {
             (None, None, None, None)
         };
 
-        if version_at_least(version, 2, 6) {
-            if let Some(bv) = build_version {
-                if bv >= 186 {
-                    let _unknown = r.read_u8()?;
-                }
-            }
+        if version_at_least(version, 2, 6)
+            && let Some(bv) = build_version
+            && bv >= 186
+        {
+            let _unknown = r.read_u8()?;
         }
 
         let model_name = read_string(r, 80)?;

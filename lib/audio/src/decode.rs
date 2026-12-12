@@ -73,11 +73,7 @@ fn decode_probe(bytes: Vec<u8>, out_rate: u32) -> Result<Pcm, DecodeError> {
 
     let mut samples: Vec<f32> = Vec::new();
     let mut channels: u16 = 0;
-    loop {
-        let packet = match format.next_packet() {
-            Ok(p) => p,
-            Err(_) => break,
-        };
+    while let Ok(packet) = format.next_packet() {
         if packet.track_id() != track_id {
             continue;
         }

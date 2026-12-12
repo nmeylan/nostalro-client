@@ -265,10 +265,10 @@ mod tests {
     #[test]
     fn variants_differ_in_palette_and_orbit() {
         assert_eq!(CHOOKGI2.outer, CHOOKGI.outer);
-        assert!(CHOOKGI2.orbit_radius < CHOOKGI.orbit_radius);
+        const { assert!(CHOOKGI2.orbit_radius < CHOOKGI.orbit_radius) };
         // Chookgi3 is brown/white, evenly spread, half-speed.
         assert_ne!(CHOOKGI3.outer, CHOOKGI.outer);
-        assert!(CHOOKGI3.even_distribution && CHOOKGI3.half_speed);
+        const { assert!(CHOOKGI3.even_distribution && CHOOKGI3.half_speed) };
 
         let three = ChookgiEffect::new([0.0; 3], CHOOKGI3, 3);
         assert!((three.orbs[1].orbit_angle - 120.0).abs() < 1e-3);

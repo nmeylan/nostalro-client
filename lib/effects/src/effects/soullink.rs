@@ -135,11 +135,11 @@ mod tests {
     fn light(e: &SoullinkEffect) -> Option<([f32; 3], f32)> {
         draws(e).into_iter().find_map(|p| match p {
             EffectPrimitiveDraw::Billboard {
-                texture,
+                texture: "whitelight.tga",
                 pos,
                 color,
                 ..
-            } if texture == "whitelight.tga" => Some((pos, color[3])),
+            } => Some((pos, color[3])),
             _ => None,
         })
     }

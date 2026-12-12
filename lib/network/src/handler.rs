@@ -6399,7 +6399,7 @@ mod tests {
         clear.set_npc_id(555);
         clear.set_atype(0);
         apply(&mut log, &mut markers, &clear);
-        assert!(markers.get(&555).is_none());
+        assert!(!markers.contains_key(&555));
     }
 
     #[test]

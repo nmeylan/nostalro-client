@@ -121,9 +121,9 @@ pub const PERSISTENT_STATE_VERSION: u32 = 2;
 
 // === Internal state ===
 
-/// Picker draws from `ALL_EFFECT_IDS` directly - every original game `EF_*` ID is
-/// selectable (~821 variants today). Names + EF_ aliases come from the
-/// generated helpers.
+// Picker draws from `ALL_EFFECT_IDS` directly - every original game `EF_*` ID is
+// selectable (~821 variants today). Names + EF_ aliases come from the
+// generated helpers.
 
 /// How many list entries to skip when paging.
 const PAGE_SIZE: usize = 25;
@@ -827,7 +827,7 @@ fn status_badge(code: u8) -> (&'static str, [f32; 4]) {
         STATUS_CUSTOM_TEXTURE_MISSING => ("[!! texture missing]", [1.0, 0.85, 0.2, 1.0]),
         STATUS_CUSTOM_NOT_IMPL => ("[XX custom not impl]", [1.0, 0.3, 0.3, 1.0]),
         STATUS_NO_SPEC => ("[-- no spec]", [0.6, 0.6, 0.6, 1.0]),
-        STATUS_UNKNOWN | _ => ("", [1.0, 1.0, 1.0, 1.0]),
+        _ => ("", [1.0, 1.0, 1.0, 1.0]),
     }
 }
 

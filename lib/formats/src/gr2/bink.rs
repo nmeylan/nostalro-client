@@ -549,7 +549,7 @@ pub(crate) fn decode_planes(
 fn color_transform_rgba(planes: &[Vec<i16>], width: usize, height: usize) -> Vec<u8> {
     let has_alpha = planes.len() >= 4;
     let mut out = vec![0u8; width * height * 4];
-    for (i, px) in out.chunks_exact_mut(4).enumerate() {
+    for (i, px) in out.as_chunks_mut::<4>().0.iter_mut().enumerate() {
         let p0 = planes[0][i] as i32;
         let p1 = planes[1][i] as i32;
         let p2 = planes[2][i] as i32;

@@ -455,6 +455,6 @@ mod tests {
         // Sanity: TOTAL_DURATION_MS should equal FINAL_FRAME / 60 * 1000.
         let expected = ((FINAL_FRAME / FRAMES_PER_SECOND) * 1000.0) as u32;
         assert_eq!(TOTAL_DURATION_MS, expected);
-        assert!(TOTAL_DURATION_MS >= 3500 && TOTAL_DURATION_MS <= 3700);
+        const { assert!(TOTAL_DURATION_MS >= 3500 && TOTAL_DURATION_MS <= 3700) };
     }
 }

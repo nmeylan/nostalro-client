@@ -17,12 +17,12 @@ pub fn parse_item_res_table(data: &[u8]) -> HashMap<u16, String> {
             continue;
         }
         let parts: Vec<&str> = line.split('#').collect();
-        if parts.len() >= 2 {
-            if let Ok(id) = parts[0].parse::<u16>() {
-                let name = parts[1];
-                if !name.is_empty() {
-                    map.insert(id, name.to_string());
-                }
+        if parts.len() >= 2
+            && let Ok(id) = parts[0].parse::<u16>()
+        {
+            let name = parts[1];
+            if !name.is_empty() {
+                map.insert(id, name.to_string());
             }
         }
     }
@@ -38,12 +38,12 @@ pub fn parse_item_name_table(data: &[u8]) -> HashMap<u16, String> {
             continue;
         }
         let parts: Vec<&str> = line.split('#').collect();
-        if parts.len() >= 2 {
-            if let Ok(id) = parts[0].parse::<u16>() {
-                let name = parts[1].replace("_", " ");
-                if !name.is_empty() {
-                    map.insert(id, name.to_string());
-                }
+        if parts.len() >= 2
+            && let Ok(id) = parts[0].parse::<u16>()
+        {
+            let name = parts[1].replace("_", " ");
+            if !name.is_empty() {
+                map.insert(id, name.to_string());
             }
         }
     }
@@ -128,10 +128,10 @@ pub fn parse_id_set_table(data: &[u8]) -> std::collections::HashSet<u16> {
             continue;
         }
         let parts: Vec<&str> = line.split('#').collect();
-        if !parts.is_empty() {
-            if let Ok(id) = parts[0].parse::<u16>() {
-                set.insert(id);
-            }
+        if !parts.is_empty()
+            && let Ok(id) = parts[0].parse::<u16>()
+        {
+            set.insert(id);
         }
     }
     set
@@ -195,10 +195,10 @@ pub fn parse_level_use_skill_sp_table(data: &[u8]) -> HashMap<String, Vec<i16>> 
             continue;
         }
         if line == "@" {
-            if let Some(name) = current_name.take() {
-                if !sp_list.is_empty() {
-                    map.insert(name, std::mem::take(&mut sp_list));
-                }
+            if let Some(name) = current_name.take()
+                && !sp_list.is_empty()
+            {
+                map.insert(name, std::mem::take(&mut sp_list));
             }
             sp_list.clear();
             continue;
@@ -207,19 +207,19 @@ pub fn parse_level_use_skill_sp_table(data: &[u8]) -> HashMap<String, Vec<i16>> 
         if let Ok(sp) = stripped.parse::<i16>() {
             sp_list.push(sp);
         } else if !stripped.is_empty() && stripped.contains('_') {
-            if let Some(name) = current_name.take() {
-                if !sp_list.is_empty() {
-                    map.insert(name, std::mem::take(&mut sp_list));
-                }
+            if let Some(name) = current_name.take()
+                && !sp_list.is_empty()
+            {
+                map.insert(name, std::mem::take(&mut sp_list));
             }
             sp_list.clear();
             current_name = Some(stripped.to_string());
         }
     }
-    if let Some(name) = current_name {
-        if !sp_list.is_empty() {
-            map.insert(name, sp_list);
-        }
+    if let Some(name) = current_name
+        && !sp_list.is_empty()
+    {
+        map.insert(name, sp_list);
     }
     map
 }
@@ -382,7 +382,7 @@ ACCESSORY_HEADBAND = 6,
         let name_content = "[ACCESSORY_IDs.ACCESSORY_A] = \"_a\",\n";
         let table = build_accessory_table(id_content, name_content);
         assert_eq!(table.len(), 1);
-        assert!(table.get(&2).is_none());
+        assert!(!table.contains_key(&2));
     }
 
     #[test]
@@ -405,7 +405,7 @@ ACCESSORY_HEADBAND = 6,
     fn parse_item_description_table_missing_item_returns_none() {
         let data = b"501#\nSome desc\n#\n";
         let table = parse_item_description_table(data);
-        assert!(table.get(&999).is_none());
+        assert!(!table.contains_key(&999));
     }
 
     #[test]

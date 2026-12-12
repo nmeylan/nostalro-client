@@ -101,7 +101,7 @@ impl Window for MyShopWindow {
         }
     }
     fn window_size(&self) -> (f32, f32) {
-        let visible_rows = self.rows.len().min(VISIBLE_ROWS).max(1);
+        let visible_rows = self.rows.len().clamp(1, VISIBLE_ROWS);
         let list_h = visible_rows as f32 * ROW_H;
         (WIN_W, TITLE_H + PAD + list_h + PAD + FOOTER_H)
     }
@@ -143,7 +143,7 @@ impl InGameWindow for MyShopWindow {
         let tc = text_color(grf);
         let (btn_w, btn_h) = self.btn_size;
 
-        let visible_rows = self.rows.len().min(VISIBLE_ROWS).max(1);
+        let visible_rows = self.rows.len().clamp(1, VISIBLE_ROWS);
         let max_scroll = self.rows.len().saturating_sub(visible_rows);
         if self.scroll_offset > max_scroll {
             self.scroll_offset = max_scroll;

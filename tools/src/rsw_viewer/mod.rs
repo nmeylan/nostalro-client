@@ -501,8 +501,8 @@ impl App {
                 (map_data.rsw.light.longitude, map_data.rsw.light.latitude)
             {
                 light.has_sun = 1;
-                light.sun_lon = lon as i32;
-                light.sun_lat = lat as i32;
+                light.sun_lon = lon;
+                light.sun_lat = lat;
             }
             if let Some(ambient) = map_data.rsw.light.ambient {
                 light.has_ambient = 1;

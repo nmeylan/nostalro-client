@@ -144,7 +144,7 @@ impl GifSession {
     /// Returns true if the current sim tick should be encoded after rendering
     /// to the capture target.
     pub fn tick_should_capture(&mut self) -> bool {
-        let capture = self.tick_counter % self.capture_every == 0;
+        let capture = self.tick_counter.is_multiple_of(self.capture_every);
         self.tick_counter += 1;
         capture
     }

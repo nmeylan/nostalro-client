@@ -240,9 +240,7 @@ pub fn cursor_type_from_hover(
         || pending.marriage_targeting
     {
         CursorType::Lock
-    } else if hover.hovered_chat_room.is_some() {
-        CursorType::Click
-    } else if hover.hovered_vending.is_some() {
+    } else if hover.hovered_chat_room.is_some() || hover.hovered_vending.is_some() {
         CursorType::Click
     } else if let Some(cursor) = hover.hovered_entity_cursor {
         cursor

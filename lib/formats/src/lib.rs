@@ -73,7 +73,7 @@ impl From<std::io::Error> for FormatError {
 
 /// RO convention: magenta pixels (FF00FF) represent transparency in BMP textures.
 pub fn apply_magenta_transparency(rgba_data: &mut [u8]) {
-    for pixel in rgba_data.chunks_exact_mut(4) {
+    for pixel in rgba_data.as_chunks_mut::<4>().0 {
         if pixel[0] >= 0xF8 && pixel[1] <= 0x07 && pixel[2] >= 0xF8 {
             pixel[0] = 0;
             pixel[1] = 0;

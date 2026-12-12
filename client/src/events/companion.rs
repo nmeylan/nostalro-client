@@ -243,7 +243,7 @@ impl App {
 }
 
 fn update_skill(
-    skills: &mut Vec<SkillInfo>,
+    skills: &mut [SkillInfo],
     skill: SkillEnum,
     level: i16,
     sp_cost: i16,

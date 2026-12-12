@@ -84,10 +84,10 @@ impl ServerListWindow {
             self.build_fallback(ui, &mut events);
         }
 
-        if ui.ctx.key_enter && self.selected_index.is_some() {
-            events.push(GameEvent::RequestSelectServer {
-                index: self.selected_index.unwrap(),
-            });
+        if ui.ctx.key_enter
+            && let Some(index) = self.selected_index
+        {
+            events.push(GameEvent::RequestSelectServer { index });
         }
         if ui.ctx.key_escape {
             events.push(GameEvent::BackToLogin);
@@ -204,10 +204,10 @@ impl ServerListWindow {
         let ok = ui.button(OK_ID, ok_rect, &OK_BTN, "OK");
         let cancel = ui.button(CANCEL_ID, cancel_rect, &CANCEL_BTN, "Cancel");
 
-        if ok.clicked() && self.selected_index.is_some() {
-            events.push(GameEvent::RequestSelectServer {
-                index: self.selected_index.unwrap(),
-            });
+        if ok.clicked()
+            && let Some(index) = self.selected_index
+        {
+            events.push(GameEvent::RequestSelectServer { index });
         }
         if cancel.clicked() {
             events.push(GameEvent::BackToLogin);
@@ -314,10 +314,10 @@ impl ServerListWindow {
         let ok = ui.button(OK_ID, ok_rect, &OK_BTN, "OK");
         let cancel = ui.button(CANCEL_ID, cancel_rect, &CANCEL_BTN, "Cancel");
 
-        if ok.clicked() && self.selected_index.is_some() {
-            events.push(GameEvent::RequestSelectServer {
-                index: self.selected_index.unwrap(),
-            });
+        if ok.clicked()
+            && let Some(index) = self.selected_index
+        {
+            events.push(GameEvent::RequestSelectServer { index });
         }
         if cancel.clicked() {
             events.push(GameEvent::BackToLogin);
